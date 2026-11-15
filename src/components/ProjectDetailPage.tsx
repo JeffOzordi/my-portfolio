@@ -1,9 +1,71 @@
 import { Link, useParams } from 'react-router-dom'
+import { useRef } from 'react'
 
 import { projects } from '../data/portfolio'
+import { LinkArrow } from './LinkArrow'
+import {
+  useGsapScrollReveals,
+  type ScrollReveal,
+} from '../hooks/useScrollReveals'
+
+const projectDetailReveals: ScrollReveal[] = [
+  {
+    trigger: '.case-study-hero',
+    targets: '.case-study-hero-copy > *',
+    from: { x: -14, y: 10 },
+    stagger: 0.07,
+  },
+  {
+    trigger: '.case-study-hero',
+    targets: '.case-study-hero-image',
+    from: {
+      y: 0,
+      clipPath: 'inset(0 0 100% 0)',
+      scale: 1.03,
+      transformOrigin: 'center bottom',
+    },
+    to: { clipPath: 'inset(0 0 0% 0)', scale: 1 },
+    start: 'top 78%',
+  },
+  {
+    trigger: '.case-study-main',
+    targets: '.case-study-sidebar .info-block',
+    from: { x: -16, y: 0 },
+    stagger: 0.08,
+    start: 'top 82%',
+  },
+  {
+    trigger: '.case-study-main',
+    targets: '.case-study-section',
+    from: { y: 18 },
+    stagger: 0.09,
+    start: 'top 82%',
+  },
+  {
+    trigger: '.gallery-grid',
+    targets: '.gallery-item img',
+    from: {
+      y: 0,
+      clipPath: 'inset(0 0 100% 0)',
+      scale: 1.03,
+      transformOrigin: 'center bottom',
+    },
+    to: { clipPath: 'inset(0 0 0% 0)', scale: 1 },
+    stagger: 0.08,
+    start: 'top 86%',
+  },
+  {
+    trigger: '.case-study-footer',
+    targets: '.project-navigation > *',
+    from: { y: 14 },
+    stagger: 0.08,
+  },
+]
 
 export function ProjectDetailPage() {
   const { slug } = useParams()
+  const revealScopeRef = useRef<HTMLElement | null>(null)
+  useGsapScrollReveals(revealScopeRef, projectDetailReveals, slug)
   const projectIndex = projects.findIndex((project) => project.slug === slug)
 
   if (projectIndex === -1) {
@@ -15,8 +77,12 @@ export function ProjectDetailPage() {
               <p className="eyebrow">Portfolio</p>
               <h2>Project not found.</h2>
               <p>That project is not available in the current archive.</p>
-              <Link to="/projects" className="secondary-button project-return-link">
+              <Link
+                to="/projects"
+                className="secondary-button project-return-link arrow-link"
+              >
                 Return to projects
+                <LinkArrow />
               </Link>
             </div>
           </div>
@@ -31,7 +97,7 @@ export function ProjectDetailPage() {
     projectIndex < projects.length - 1 ? projects[projectIndex + 1] : null
 
   return (
-    <main className="page-shell case-study-shell">
+    <main ref={revealScopeRef} className="page-shell case-study-shell">
       <section className="case-study-hero">
         <div className="container case-study-hero-inner">
           <div className="case-study-hero-copy">
@@ -84,13 +150,25 @@ export function ProjectDetailPage() {
 
             <div className="info-block info-block-links">
               {project.liveUrl ? (
-                <a href={project.liveUrl} target="_blank" rel="noreferrer">
-                  Visit live project
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="primary-button arrow-link"
+                >
+                  Visit Live Site
+                  <LinkArrow />
                 </a>
               ) : null}
               {project.githubUrl ? (
-                <a href={project.githubUrl} target="_blank" rel="noreferrer">
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="arrow-link"
+                >
                   View GitHub
+                  <LinkArrow />
                 </a>
               ) : null}
             </div>
@@ -139,21 +217,37 @@ export function ProjectDetailPage() {
       <section className="case-study-footer">
         <div className="container project-navigation">
           {previousProject ? (
-            <Link to={`/projects/${previousProject.slug}`} className="project-nav-link previous">
-              Previous project
+            <Link
+              to={`/projects/${previousProject.slug}`}
+              className="project-nav-link previous arrow-link"
+            >
+              <span className="project-nav-label">
+                Previous project
+                <LinkArrow />
+              </span>
               <span>{previousProject.title}</span>
             </Link>
           ) : (
             <span className="project-nav-placeholder">Previous project</span>
           )}
 
-          <Link to="/projects" className="secondary-button project-return-link">
+          <Link
+            to="/projects"
+            className="secondary-button project-return-link arrow-link"
+          >
             Back to projects
+            <LinkArrow />
           </Link>
 
           {nextProject ? (
-            <Link to={`/projects/${nextProject.slug}`} className="project-nav-link next">
-              Next project
+            <Link
+              to={`/projects/${nextProject.slug}`}
+              className="project-nav-link next arrow-link"
+            >
+              <span className="project-nav-label">
+                Next project
+                <LinkArrow />
+              </span>
               <span>{nextProject.title}</span>
             </Link>
           ) : (

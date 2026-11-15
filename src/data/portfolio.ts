@@ -8,6 +8,7 @@ export type NavItem = {
 export type ProjectItem = {
   name: string
   accent: string
+  slug?: string
 }
 
 export type ProjectCategory = 'Full Applications' | 'Landing Pages'
@@ -77,7 +78,7 @@ export const projects: Project[] = [
     slug: 'game-hub',
     title: 'Game Hub',
     category: 'Full Applications',
-    year: 'Lorem ipsum',
+    year: 'August 2026',
     status: 'Completed',
     shortDescription:
       'A game discovery application that allows users to explore video games and browse information about titles and their platforms.',
@@ -103,7 +104,7 @@ export const projects: Project[] = [
     slug: 'credence',
     title: 'Credence',
     category: 'Full Applications',
-    year: '2026',
+    year: 'November 2026',
     status: 'Ongoing',
     shortDescription:
       'Credence is a business credit-management platform designed to help businesses manage debtors, monitor outstanding obligations and improve their credit-management processes.',
@@ -128,7 +129,7 @@ export const projects: Project[] = [
     slug: 'echo',
     title: 'Echo',
     category: 'Full Applications',
-    year: '2026',
+    year: 'July 2026',
     status: 'Ongoing',
     shortDescription:
       'Echo is a civic-tech platform that gives university students a structured channel to raise issues, propose solutions and rally support.',
@@ -150,37 +151,11 @@ export const projects: Project[] = [
     gallery: [projectPlaceholder, projectPlaceholder, projectPlaceholder],
   },
   {
-    id: 'stackit',
-    slug: 'stackit',
-    title: 'Stackit',
-    category: 'Landing Pages',
-    year: 'Lorem ipsum',
-    status: 'Lorem ipsum',
-    shortDescription:
-      'A landing page for Stackit, a pastry and mobile food-catering business based in Abuja.',
-    overview:
-      'A landing page for a local catering and pastry business focused on event service, deliveries and curated food experiences.',
-    role: 'Lorem ipsum.',
-    technologies: ['Lorem ipsum'],
-    tools: ['Lorem ipsum', 'Lorem ipsum'],
-    liveUrl: 'https://stackit-ng-lac.vercel.app/',
-    coverImage: projectPlaceholder,
-    challenge:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
-    approach:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis sem non fringilla luctus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.',
-    implementation:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer suscipit pretium felis, vitae ultricies risus convallis ut. Nam fringilla scelerisque dolor, vel feugiat urna varius nec.',
-    outcome:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam auctor, nibh id facilisis tristique, justo odio tincidunt risus, id placerat ante nisl non purus.',
-    gallery: [projectPlaceholder, projectPlaceholder, projectPlaceholder],
-  },
-  {
     id: 'roots-impact-bridge',
     slug: 'roots-impact-bridge',
     title: 'Roots Impact Bridge',
-    category: 'Full Applications',
-    year: 'Lorem ipsum',
+    category: 'Landing Pages',
+    year: 'August 2026',
     status: 'Lorem ipsum',
     shortDescription:
       'Roots Impact Bridge is a trust platform connecting people who want to support community development with verified community projects.',
@@ -201,11 +176,41 @@ export const projects: Project[] = [
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam auctor, nibh id facilisis tristique, justo odio tincidunt risus, id placerat ante nisl non purus.',
     gallery: [projectPlaceholder, projectPlaceholder, projectPlaceholder],
   },
+    {
+    id: 'stackit',
+    slug: 'stackit',
+    title: 'Stackit',
+    category: 'Landing Pages',
+    year: 'May 2026',
+    status: 'Lorem ipsum',
+    shortDescription:
+      'A landing page for Stackit, a pastry and mobile food-catering business based in Abuja.',
+    overview:
+      'A landing page for a local catering and pastry business focused on event service, deliveries and curated food experiences.',
+    role: 'Lorem ipsum.',
+    technologies: ['Lorem ipsum'],
+    tools: ['Lorem ipsum', 'Lorem ipsum'],
+    liveUrl: 'https://stackit-ng-lac.vercel.app/',
+    coverImage: projectPlaceholder,
+    challenge:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+    approach:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur lobortis sem non fringilla luctus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.',
+    implementation:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer suscipit pretium felis, vitae ultricies risus convallis ut. Nam fringilla scelerisque dolor, vel feugiat urna varius nec.',
+    outcome:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam auctor, nibh id facilisis tristique, justo odio tincidunt risus, id placerat ante nisl non purus.',
+    gallery: [projectPlaceholder, projectPlaceholder, projectPlaceholder],
+  },
 ]
 
 export const featuredProjects: ProjectItem[] = projects
   .slice(0, 5)
-  .map((project) => ({ name: project.title, accent: 'Selected project' }))
+  .map((project) => ({
+    name: project.title,
+    accent: 'Selected project',
+    slug: project.slug,
+  }))
 
 export const socialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jefferson-ozordi-39182b37a/' },

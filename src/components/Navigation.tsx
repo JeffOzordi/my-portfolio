@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { navItems } from '../data/portfolio'
+import { LinkArrow } from './LinkArrow'
 
 export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -39,17 +40,19 @@ export function Navigation() {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                isActive ? 'nav-link active' : 'nav-link'
+                isActive ? 'nav-link active arrow-link' : 'nav-link arrow-link'
               }
             >
               {item.label}
+              {/* <LinkArrow /> */}
             </NavLink>
           ))}
         </nav>
 
         <div className="header-actions">
-          <a href="#contact" className="primary-button desktop-cta">
+          <a href="#contact" className="primary-button desktop-cta arrow-link">
             Contact
+            <LinkArrow />
           </a>
 
           <button
@@ -78,17 +81,25 @@ export function Navigation() {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  isActive ? 'mobile-nav-link active' : 'mobile-nav-link'
+                  isActive
+                    ? 'mobile-nav-link active arrow-link'
+                    : 'mobile-nav-link arrow-link'
                 }
                 onClick={() => setMenuOpen(false)}
               >
                 {item.label}
+                <LinkArrow />
               </NavLink>
             ))}
           </nav>
 
-          <a href="#contact" className="primary-button" onClick={() => setMenuOpen(false)}>
+          <a
+            href="#contact"
+            className="primary-button arrow-link"
+            onClick={() => setMenuOpen(false)}
+          >
             Let&apos;s connect
+            <LinkArrow />
           </a>
         </div>
       </div>

@@ -4,6 +4,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import { Navigation } from './components/Navigation'
+import { LinkArrow } from './components/LinkArrow'
 import { ProjectCard } from './components/ProjectCard'
 import { ProjectDetailPage } from './components/ProjectDetailPage'
 import {
@@ -13,13 +14,32 @@ import {
   socialLinks,
   type ProjectFilter,
 } from './data/portfolio'
+import {
+  useGsapScrollReveals,
+  useScrollReveals,
+  type ScrollReveal,
+} from './hooks/useScrollReveals'
 import portraitImage from './assets/me-cutout.png'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const currentYear = new Date().getFullYear()
+
+const placeholderReveals: ScrollReveal[] = [
+  {
+    trigger: '.placeholder-panel',
+    targets: '.placeholder-panel > *',
+    from: { y: 16 },
+    stagger: 0.08,
+  },
+]
+
 function PlaceholderPage({ title }: { title: string }) {
+  const revealScopeRef = useRef<HTMLElement | null>(null)
+  useGsapScrollReveals(revealScopeRef, placeholderReveals)
+
   return (
-    <main className="page-shell">
+    <main ref={revealScopeRef} className="page-shell">
       <section className="section-shell">
         <div className="container">
           <div className="placeholder-panel">
@@ -36,8 +56,82 @@ function PlaceholderPage({ title }: { title: string }) {
   )
 }
 
+function ContactCta() {
+  const [isExpanded, setIsExpanded] = useState(false)
+  const isTouchDevice =
+    typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches
+
+  const handleMainClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!isTouchDevice || isExpanded) {
+      return
+    }
+
+    event.preventDefault()
+    setIsExpanded(true)
+  }
+
+  const handleBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+    const nextTarget = event.relatedTarget as Node | null
+
+    if (nextTarget && event.currentTarget.contains(nextTarget)) {
+      return
+    }
+
+    setIsExpanded(false)
+  }
+
+  return (
+    <div
+      className={`contact-cta-group${isExpanded ? ' expanded' : ''}`}
+      onMouseEnter={() => setIsExpanded(true)}
+      onMouseLeave={() => setIsExpanded(false)}
+      onFocus={() => setIsExpanded(true)}
+      onBlur={handleBlur}
+      aria-expanded={isExpanded}
+    >
+      <a
+        className="primary-button arrow-link"
+        onClick={handleMainClick}
+      >
+        Start a conversation
+      </a>
+
+      <a
+        href="https://wa.me/2349133644912"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="primary-button contact-cta-option"
+        aria-label="Open WhatsApp chat"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="contact-cta-icon">
+          <path
+            d="M12.04 2.5A9.48 9.48 0 0 0 3.1 15.53L2.2 21l5.62-1.52a9.48 9.48 0 1 0 4.22-16.98Zm0 17.36a7.83 7.83 0 0 1-3.98-1.09l-.28-.17-3.33.9.89-3.25-.18-.33a7.84 7.84 0 1 1 6.88 3.94Zm4.36-5.8c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.17.24-.66.78-.8.94-.15.16-.3.18-.55.06-.24-.12-1.02-.38-1.95-1.21-.72-.64-1.21-1.43-1.35-1.67-.14-.24-.02-.37.1-.49.1-.1.24-.27.37-.4.12-.13.16-.24.24-.39.08-.15.04-.28-.02-.39-.06-.12-.54-1.29-.74-1.75-.2-.46-.4-.39-.54-.39h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2.02 0 1.2.86 2.34.98 2.5.12.16 1.68 2.57 4.08 3.6.57.25 1.02.4 1.37.51.57.18 1.09.16 1.5.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.03.14-1.14-.07-.11-.22-.18-.46-.3Z"
+            fill="currentColor"
+          />
+        </svg>
+        WhatsApp
+      </a>
+
+      <a
+        href="mailto:jeffozordi@gmail.com"
+        className="primary-button contact-cta-option"
+        aria-label="Send an email"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="contact-cta-icon">
+          <path
+            d="M3 6.75A2.75 2.75 0 0 1 5.75 4h12.5A2.75 2.75 0 0 1 21 6.75v10.5A2.75 2.75 0 0 1 18.25 20H5.75A2.75 2.75 0 0 1 3 17.25V6.75Zm2.2-.75 6.8 5.18 6.8-5.18H5.2Zm13.55 2.09-6.2 4.71a1 1 0 0 1-1.1 0L5.25 8.09v9.16c0 .41.34.75.75.75h12.5c.41 0 .75-.34.75-.75V8.09Z"
+            fill="currentColor"
+          />
+        </svg>
+        Email
+      </a>
+    </div>
+  )
+}
+
 function HomePage() {
   const containerRef = useRef<HTMLDivElement | null>(null)
+  useScrollReveals(containerRef)
 
   useEffect(() => {
     const scope = containerRef.current
@@ -132,38 +226,6 @@ function HomePage() {
           },
         })
 
-        const revealSection = (
-          trigger: string,
-          targets: string,
-          stagger = 0,
-        ) => {
-          gsap.fromTo(
-            targets,
-            { autoAlpha: 0, y: 18 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.7,
-              stagger,
-              ease: 'power2.out',
-              immediateRender: false,
-              scrollTrigger: {
-                trigger,
-                start: 'top 78%',
-                toggleActions: 'play none none reverse',
-              },
-            },
-          )
-        }
-
-        revealSection('.work-shell', '.work-heading > *, .project-row', 0.07)
-        revealSection('#about', '#about .section-heading, #about .about-grid > *', 0.1)
-        revealSection(
-          '#community',
-          '#community .section-heading, #community .insight-item',
-          0.1,
-        )
-        revealSection('#contact', '#contact .closing-panel > *', 0.08)
       },
     )
 
@@ -186,9 +248,11 @@ function HomePage() {
           </div>
 
           <h1 className="hero-name" aria-label="Ozordi Jefferson">
-            <div className="hero-marquee-track" aria-hidden="true">
-              <span>Ozordi Jefferson</span>
-              <span>Ozordi Jefferson</span>
+            <div className="hero-marquee">
+              <div className="hero-marquee-track" aria-hidden="true">
+                <span>Ozordi Jefferson ~</span>
+                <span> Ozordi Jefferson ~</span>
+              </div>
             </div>
           </h1>
 
@@ -207,7 +271,7 @@ function HomePage() {
 
       <section className="work-shell" id="projects">
         <div className="container work-container">
-          <div className="work-heading">
+          <div className="work-heading" data-reveal="left">
             <p className="eyebrow">01 — Selected work</p>
             <h2>Ideas, made tangible.</h2>
             <a href="#about" className="work-about-link">
@@ -217,10 +281,19 @@ function HomePage() {
 
           <div className="project-list" aria-label="Selected projects">
             {featuredProjects.map((project, index) => (
-              <article key={project.name} className="project-row">
+              <article
+                key={project.name}
+                className="project-row"
+                data-reveal="right"
+                style={{ transitionDelay: `${index * 80}ms` }}
+              >
                 <span className="project-index">0{index + 1}</span>
-                <Link to={`/projects/${projects[index]?.slug ?? 'e-commerce'}`}>
+                <Link
+                  to={`/projects/${projects[index]?.slug ?? 'e-commerce'}`}
+                  className="arrow-link project-row-link"
+                >
                   <h3>{project.name}</h3>
+                  <LinkArrow />
                 </Link>
               </article>
             ))}
@@ -230,18 +303,18 @@ function HomePage() {
 
       <section className="section-shell" id="about">
         <div className="container">
-          <div className="section-heading">
+          <div className="section-heading" data-reveal="left">
             <p className="eyebrow">About</p>
             <h2>Technology shaped by product thinking.</h2>
           </div>
           <div className="about-grid">
-            <p>
+            <p data-reveal="up">
               My work sits at the intersection of software development,
               problem-solving, and thoughtful execution. I care about what a
               product is trying to do, how it feels in real life, and how people
               collaborate to make it useful.
             </p>
-            <p>
+            <p data-reveal="up" style={{ transitionDelay: '100ms' }}>
               I enjoy translating ideas into something tangible: writing code,
               thinking through priorities, and contributing to the kind of
               environments where good work can happen with clarity and momentum.
@@ -252,27 +325,27 @@ function HomePage() {
 
       <section className="section-shell" id="community">
         <div className="container community-layout">
-          <div className="section-heading narrow">
+          <div className="section-heading narrow" data-reveal="left">
             <p className="eyebrow">Community &amp; experience</p>
             <h2>Building with people, not just in isolation.</h2>
           </div>
 
           <div className="insight-stack">
-            <div className="insight-item">
+            <div className="insight-item" data-reveal="up">
               <span>Product thinking</span>
               <p>
                 I like understanding the why behind the build and the trade-offs
                 that shape it.
               </p>
             </div>
-            <div className="insight-item">
+            <div className="insight-item" data-reveal="up" style={{ transitionDelay: '90ms' }}>
               <span>Collaboration</span>
               <p>
                 Strong work often grows from good conversations, shared clarity,
                 and purposeful teamwork.
               </p>
             </div>
-            <div className="insight-item">
+            <div className="insight-item" data-reveal="up" style={{ transitionDelay: '180ms' }}>
               <span>Technology communities</span>
               <p>
                 I value the spaces where people learn, share ideas, and build
@@ -286,28 +359,27 @@ function HomePage() {
       <section className="section-shell" id="contact">
         <div className="container">
           <div className="closing-panel">
-            <p className="eyebrow">Connect</p>
-            <h2>Let&apos;s build something thoughtful.</h2>
-            <p>
+            <p className="eyebrow" data-reveal="up">Connect</p>
+            <h2 data-reveal="up" style={{ transitionDelay: '70ms' }}>Let&apos;s build something thoughtful.</h2>
+            <p data-reveal="up" style={{ transitionDelay: '140ms' }}>
               If you&apos;re working on something meaningful, collaborating with
               people who care, or looking for someone who can move between ideas
               and execution, I&apos;d love to connect.
             </p>
-            <div className="cta-row">
-              <a
-                href="https://www.linkedin.com/in/jefferson-ozordi-39182b37a/"
-                target="_blank"
-                rel="noreferrer"
-                className="primary-button"
-              >
-                Start a conversation
-              </a>
+            <div data-reveal="up" style={{ transitionDelay: '210ms' }}>
+              <ContactCta />
             </div>
-            <ul className="social-links" aria-label="Social links">
+            <ul className="social-links" aria-label="Social links" data-reveal="up" style={{ transitionDelay: '280ms' }}>
               {socialLinks.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} target="_blank" rel="noreferrer">
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="arrow-link"
+                  >
                     {link.label}
+                    <LinkArrow />
                   </a>
                 </li>
               ))}
@@ -325,21 +397,59 @@ function HomePage() {
             {['Home', 'Projects', 'Community', 'Experience'].map((label, index) => {
               const route = ['/', '/projects', '/community', '/experience'][index]
               return (
-                <Link key={label} to={route}>
+                <Link key={label} to={route} className="arrow-link">
                   {label}
+                  {/* <LinkArrow /> */}
                 </Link>
               )
             })}
           </nav>
-          <p>© {new Date().getFullYear()} Ozordi Jefferson</p>
+          <p>© {currentYear} Ozordi Jefferson</p>
         </div>
       </footer>
     </main>
   )
 }
 
+const projectPageReveals: ScrollReveal[] = [
+  {
+    trigger: '.projects-intro',
+    targets: '.projects-intro > *',
+    from: { x: -14, y: 10 },
+    stagger: 0.08,
+  },
+  {
+    trigger: '.project-grid',
+    targets: '.project-card-media img',
+    from: {
+      y: 0,
+      clipPath: 'inset(0 0 100% 0)',
+      scale: 1.04,
+      transformOrigin: 'center bottom',
+    },
+    to: { clipPath: 'inset(0 0 0% 0)', scale: 1 },
+    stagger: 0.1,
+    start: 'top 84%',
+  },
+  {
+    trigger: '.project-grid',
+    targets: '.project-card-body > *',
+    from: { y: 16 },
+    stagger: 0.07,
+    start: 'top 84%',
+  },
+  {
+    trigger: '.projects-contact-shell',
+    targets: '.projects-closing-panel > *',
+    from: { y: 16 },
+    stagger: 0.08,
+  },
+]
+
 function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState<ProjectFilter>('All')
+  const revealScopeRef = useRef<HTMLElement | null>(null)
+  useGsapScrollReveals(revealScopeRef, projectPageReveals, selectedCategory)
 
   const visibleProjects =
     selectedCategory === 'All'
@@ -347,7 +457,7 @@ function ProjectsPage() {
       : projects.filter((project) => project.category === selectedCategory)
 
   return (
-    <main className="page-shell projects-shell">
+    <main ref={revealScopeRef} className="page-shell projects-shell">
       <section className="section-shell projects-intro-shell">
         <div className="container projects-intro">
           <p className="eyebrow">Portfolio</p>
@@ -392,7 +502,7 @@ function ProjectsPage() {
               href="https://www.linkedin.com/in/jefferson-ozordi-39182b37a/"
               target="_blank"
               rel="noreferrer"
-              className="primary-button"
+              className="primary-button arrow-link"
             >
               Start a conversation
             </a>
