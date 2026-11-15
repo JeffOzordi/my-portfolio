@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -7,6 +7,7 @@ import { Navigation } from './components/Navigation'
 import { LinkArrow } from './components/LinkArrow'
 import { ProjectCard } from './components/ProjectCard'
 import { ProjectDetailPage } from './components/ProjectDetailPage'
+import { IntroLoader } from './components/IntroLoader'
 import {
   featuredProjects,
   projectCategories,
@@ -129,11 +130,15 @@ function ContactCta() {
   )
 }
 
-function HomePage() {
+function HomePage({ introStarted }: { introStarted: boolean }) {
   const containerRef = useRef<HTMLDivElement | null>(null)
   useScrollReveals(containerRef)
 
   useEffect(() => {
+    if (!introStarted) {
+      return undefined
+    }
+
     const scope = containerRef.current
 
     if (!scope) {
@@ -230,7 +235,7 @@ function HomePage() {
     )
 
     return () => media.revert()
-  }, [])
+  }, [introStarted])
 
   return (
     <main ref={containerRef} className="page-shell">
@@ -514,17 +519,41 @@ function ProjectsPage() {
 }
 
 function App() {
+  const [showIntro, setShowIntro] = useState(true)
+  const [introStarted, setIntroStarted] = useState(false)
+  const handleIntroExitStart = useCallback(() => {
+    setIntroStarted(true)
+  }, [])
+  const handleIntroComplete = useCallback(() => {
+    setShowIntro(false)
+  }, [])
+
   return (
     <BrowserRouter>
-      <Navigation />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/projects" element={<ProjectsPage />} />
-        <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-        <Route path="/community" element={<PlaceholderPage title="Community" />} />
-        <Route path="/experience" element={<PlaceholderPage title="Experience" />} />
-        <Route path="*" element={<PlaceholderPage title="Page not found" />} />
-      </Routes>
+      <div
+        className="app-content"
+        inert={showIntro}
+        aria-hidden={showIntro}
+      >
+        <Navigation />
+        <Routes>
+          <Route
+            path="/"
+            element={<HomePage introStarted={introStarted} />}
+          />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+          <Route path="/community" element={<PlaceholderPage title="Community" />} />
+          <Route path="/experience" element={<PlaceholderPage title="Experience" />} />
+          <Route path="*" element={<PlaceholderPage title="Page not found" />} />
+        </Routes>
+      </div>
+      {showIntro && (
+        <IntroLoader
+          onExitStart={handleIntroExitStart}
+          onComplete={handleIntroComplete}
+        />
+      )}
     </BrowserRouter>
   )
 }
