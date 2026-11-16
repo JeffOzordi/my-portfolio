@@ -21,17 +21,16 @@ export function ProjectCard({ project }: ProjectCardProps) {
         />
       </div>
 
-      <div className="project-card-body">
-        <div className="project-card-head">
-          <span className="project-card-category">{project.category}</span>
-          <span className="project-card-year">{project.year}</span>
-        </div>
-
+      <div className="project-card-caption">
         <div className="project-card-title">
           <h3>{project.title}</h3>
           <LinkArrow />
         </div>
-        <p>{project.shortDescription}</p>
+        <div className="project-card-meta">
+          <span>{project.category}</span>
+          <span>{project.year}</span>
+        </div>
+        <p className="project-card-description">{project.shortDescription}</p>
       </div>
     </Link>
   )

@@ -99,25 +99,38 @@ export function ProjectDetailPage() {
   return (
     <main ref={revealScopeRef} className="page-shell case-study-shell">
       <section className="case-study-hero">
-        <div className="container case-study-hero-inner">
+        <div className="container">
+          <Link to="/projects" className="case-study-back arrow-link">
+            <span aria-hidden="true">←</span>
+            All work
+          </Link>
+
           <div className="case-study-hero-copy">
-            <p className="eyebrow">{project.category}</p>
+            <p className="eyebrow">{project.title}, {project.year}</p>
             <h1>{project.title}</h1>
             <p className="case-study-summary">{project.shortDescription}</p>
-            <div className="case-study-meta">
-              <span>
-                <strong>Year</strong>
-                {project.year}
-              </span>
-              <span>
-                <strong>Status</strong>
-                {project.status}
-              </span>
-            </div>
+          </div>
+
+          <div className="case-study-meta">
+            <span>
+              <strong>Category</strong>
+              {project.category}
+            </span>
+            <span>
+              <strong>Year</strong>
+              {project.year}
+            </span>
+            <span>
+              <strong>Status</strong>
+              {project.status}
+            </span>
           </div>
 
           <div className="case-study-hero-image">
-            <img src={project.coverImage} alt={`${project.title} cover`} />
+            <img
+              src={project.coverImage}
+              alt={`${project.title} project cover`}
+            />
           </div>
         </div>
       </section>
@@ -133,8 +146,8 @@ export function ProjectDetailPage() {
             <div className="info-block">
               <h3>Technologies</h3>
               <ul>
-                {project.technologies.map((technology) => (
-                  <li key={technology}>{technology}</li>
+                {project.technologies.map((technology, index) => (
+                  <li key={`${technology}-${index}`}>{technology}</li>
                 ))}
               </ul>
             </div>
@@ -142,8 +155,8 @@ export function ProjectDetailPage() {
             <div className="info-block">
               <h3>Tools</h3>
               <ul>
-                {project.tools.map((tool) => (
-                  <li key={tool}>{tool}</li>
+                {project.tools.map((tool, index) => (
+                  <li key={`${tool}-${index}`}>{tool}</li>
                 ))}
               </ul>
             </div>
@@ -199,17 +212,28 @@ export function ProjectDetailPage() {
               <p className="section-label">Outcome &amp; learning</p>
               <p>{project.outcome}</p>
             </article>
+          </div>
+        </div>
+      </section>
 
-            <article className="case-study-section">
-              <p className="section-label">Project gallery</p>
-              <div className="gallery-grid">
-                {project.gallery.map((image, index) => (
-                  <div className="gallery-item" key={`${project.slug}-gallery-${index}`}>
-                    <img src={image} alt={`${project.title} gallery image ${index + 1}`} />
-                  </div>
-                ))}
-              </div>
-            </article>
+      <section className="case-study-gallery-section">
+        <div className="container">
+          <div className="case-study-gallery-heading">
+            <p className="eyebrow">Project gallery</p>
+            <h2>{project.title}</h2>
+          </div>
+          <div className="gallery-grid">
+            {project.gallery.map((image, index) => (
+              <figure
+                className="gallery-item"
+                key={`${project.slug}-gallery-${index}`}
+              >
+                <img
+                  src={image}
+                  alt={`${project.title} project gallery image ${index + 1}`}
+                />
+              </figure>
+            ))}
           </div>
         </div>
       </section>

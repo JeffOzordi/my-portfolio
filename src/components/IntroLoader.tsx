@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { gsap } from 'gsap'
 
 const greetings = [
@@ -12,15 +12,20 @@ const greetings = [
   { text: 'Báwo ni', lang: 'yo' },
 ]
 
-const initialCurtainPath = 'M0 0 H100 V100 C75 108 25 92 0 100 Z'
-const liftedCurtainPath = 'M0 0 H100 V-14 C75 -6 25 -22 0 -14 Z'
+const initialCurtainPath = 'M0 0 H100 V100 C75 103 25 103 0 100 Z'
+const liftedCurtainPath = 'M0 0 H100 V-14 C75 -11 25 -11 0 -14 Z'
 
 type IntroLoaderProps = {
+  contentRef: RefObject<HTMLDivElement | null>
   onExitStart: () => void
   onComplete: () => void
 }
 
-export function IntroLoader({ onExitStart, onComplete }: IntroLoaderProps) {
+export function IntroLoader({
+  contentRef,
+  onExitStart,
+  onComplete,
+}: IntroLoaderProps) {
   const loaderRef = useRef<HTMLDivElement | null>(null)
   const [activeGreeting, setActiveGreeting] = useState(0)
 
@@ -31,6 +36,7 @@ export function IntroLoader({ onExitStart, onComplete }: IntroLoaderProps) {
       return undefined
     }
 
+    const pageContent = contentRef.current
     const previousOverflow = document.body.style.overflow
     const reduceMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
@@ -55,6 +61,9 @@ export function IntroLoader({ onExitStart, onComplete }: IntroLoaderProps) {
       }
 
       startExit()
+      if (pageContent) {
+        gsap.set(pageContent, { clearProps: 'transform,opacity' })
+      }
       hasCompleted = true
       onComplete()
     }
@@ -93,12 +102,33 @@ export function IntroLoader({ onExitStart, onComplete }: IntroLoaderProps) {
             })
             .to({}, { duration: 0.32 })
             .to(greetingGroup, { autoAlpha: 0, duration: 0.08 })
-            .call(startExit)
-            .to(curtainPath, {
+            .addLabel('curtain-exit')
+            .call(startExit, [], 'curtain-exit')
+
+          if (pageContent) {
+            timeline
+              .set(pageContent, { y: 10 }, 'curtain-exit')
+              .to(
+                pageContent,
+                {
+                  y: 0,
+                  duration: 0.28,
+                  ease: 'power2.out',
+                  clearProps: 'transform',
+                },
+                'curtain-exit',
+              )
+          }
+
+          timeline.to(
+            curtainPath,
+            {
               attr: { d: liftedCurtainPath },
               duration: 0.28,
               ease: 'power2.inOut',
-            })
+            },
+            'curtain-exit',
+          )
 
           return
         }
@@ -126,12 +156,33 @@ export function IntroLoader({ onExitStart, onComplete }: IntroLoaderProps) {
 
         timeline
           .to(greetingGroup, { autoAlpha: 0, duration: 0.1 })
-          .call(startExit)
-          .to(curtainPath, {
+          .addLabel('curtain-exit')
+          .call(startExit, [], 'curtain-exit')
+
+        if (pageContent) {
+          timeline
+            .set(pageContent, { y: 56 }, 'curtain-exit')
+            .to(
+              pageContent,
+              {
+                y: 0,
+                duration: 0.78,
+                ease: 'power3.out',
+                clearProps: 'transform',
+              },
+              'curtain-exit',
+            )
+        }
+
+        timeline.to(
+          curtainPath,
+          {
             attr: { d: liftedCurtainPath },
             duration: 0.78,
             ease: 'power3.inOut',
-          })
+          },
+          'curtain-exit',
+        )
       }, loader)
     } catch (error) {
       console.error('Intro loader animation failed; skipping the animation.', error)
@@ -143,7 +194,7 @@ export function IntroLoader({ onExitStart, onComplete }: IntroLoaderProps) {
       context?.revert()
       document.body.style.overflow = previousOverflow
     }
-  }, [onComplete, onExitStart])
+  }, [contentRef, onComplete, onExitStart])
 
   return (
     <div ref={loaderRef} className="intro-loader">

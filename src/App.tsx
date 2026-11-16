@@ -294,7 +294,7 @@ function HomePage({ introStarted }: { introStarted: boolean }) {
               >
                 <span className="project-index">0{index + 1}</span>
                 <Link
-                  to={`/projects/${projects[index]?.slug ?? 'e-commerce'}`}
+                  to={`/projects/${project.slug ?? 'e-commerce'}`}
                   className="arrow-link project-row-link"
                 >
                   <h3>{project.name}</h3>
@@ -425,20 +425,18 @@ const projectPageReveals: ScrollReveal[] = [
   },
   {
     trigger: '.project-grid',
-    targets: '.project-card-media img',
+    targets: '.project-card-media',
     from: {
       y: 0,
       clipPath: 'inset(0 0 100% 0)',
-      scale: 1.04,
-      transformOrigin: 'center bottom',
     },
-    to: { clipPath: 'inset(0 0 0% 0)', scale: 1 },
+    to: { clipPath: 'inset(0 0 0% 0)' },
     stagger: 0.1,
     start: 'top 84%',
   },
   {
     trigger: '.project-grid',
-    targets: '.project-card-body > *',
+    targets: '.project-card-caption > *',
     from: { y: 16 },
     stagger: 0.07,
     start: 'top 84%',
@@ -472,7 +470,7 @@ function ProjectsPage() {
 
       <section className="projects-list-shell">
         <div className="container">
-          <div className="filter-bar" role="tablist" aria-label="Project filters">
+          <div className="filter-bar" role="group" aria-label="Project filters">
             {projectCategories.map((category) => (
               <button
                 key={category}
@@ -490,7 +488,11 @@ function ProjectsPage() {
             ))}
           </div>
 
-          <div className="project-grid" aria-live="polite">
+          <div
+            className="project-grid"
+            key={selectedCategory}
+            aria-live="polite"
+          >
             {visibleProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
@@ -521,6 +523,7 @@ function ProjectsPage() {
 function App() {
   const [showIntro, setShowIntro] = useState(true)
   const [introStarted, setIntroStarted] = useState(false)
+  const appContentRef = useRef<HTMLDivElement | null>(null)
   const handleIntroExitStart = useCallback(() => {
     setIntroStarted(true)
   }, [])
@@ -531,6 +534,7 @@ function App() {
   return (
     <BrowserRouter>
       <div
+        ref={appContentRef}
         className="app-content"
         inert={showIntro}
         aria-hidden={showIntro}
@@ -550,6 +554,7 @@ function App() {
       </div>
       {showIntro && (
         <IntroLoader
+          contentRef={appContentRef}
           onExitStart={handleIntroExitStart}
           onComplete={handleIntroComplete}
         />
