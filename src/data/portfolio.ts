@@ -393,8 +393,8 @@ export const featuredProjects: ProjectItem[] = projects
 export const socialLinks = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/jefferson-ozordi-39182b37a/",
+    href: "https://www.linkedin.com/in/jefferson-ozordi/",
   },
   { label: "GitHub", href: "https://github.com/JeffOzordi/" },
-  { label: "Instagram", href: "https://www.instagram.com/" },
+  { label: "Instagram", href: "https://www.instagram.com/jeffersonozordi" },
 ];

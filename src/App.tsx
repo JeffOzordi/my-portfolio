@@ -2,12 +2,13 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
 import { Navigation } from './components/Navigation'
 import { LinkArrow } from './components/LinkArrow'
 import { ProjectCard } from './components/ProjectCard'
 import { ProjectDetailPage } from './components/ProjectDetailPage'
 import { IntroLoader } from './components/IntroLoader'
+import { CommunityPage } from './components/CommunityPage'
+import { CommunityDetailPage } from './components/CommunityDetailPage'
 import {
   featuredProjects,
   projectCategories,
@@ -500,22 +501,57 @@ function ProjectsPage() {
         </div>
       </section>
 
-      <section className="section-shell projects-contact-shell">
+      <section className="section-shell" id="contact">
         <div className="container">
-          <div className="closing-panel projects-closing-panel">
-            <p className="eyebrow">Next step</p>
-            <h2>Have a project in mind? Let&apos;s talk.</h2>
-            <a
-              href="https://www.linkedin.com/in/jefferson-ozordi-39182b37a/"
-              target="_blank"
-              rel="noreferrer"
-              className="primary-button arrow-link"
-            >
-              Start a conversation
-            </a>
+          <div className="closing-panel">
+            <p className="eyebrow" data-reveal="up">Connect</p>
+            <h2 data-reveal="up" style={{ transitionDelay: '70ms' }}>Let&apos;s build something thoughtful.</h2>
+            <p data-reveal="up" style={{ transitionDelay: '140ms' }}>
+              If you&apos;re working on something meaningful, collaborating with
+              people who care, or looking for someone who can move between ideas
+              and execution, I&apos;d love to connect.
+            </p>
+            <div data-reveal="up" style={{ transitionDelay: '210ms' }}>
+              <ContactCta />
+            </div>
+            <ul className="social-links" aria-label="Social links" data-reveal="up" style={{ transitionDelay: '280ms' }}>
+              {socialLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="arrow-link"
+                  >
+                    {link.label}
+                    <LinkArrow />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
+      <footer className="site-footer">
+        <div className="container footer-inner">
+          <div className="footer-brand">
+            <Link to="/">Ozordi Jefferson</Link>
+          </div>
+          <nav className="footer-nav" aria-label="Footer navigation">
+            {['Home', 'Projects', 'Community', 'Experience'].map((label, index) => {
+              const route = ['/', '/projects', '/community', '/experience'][index]
+              return (
+                <Link key={label} to={route} className="arrow-link">
+                  {label}
+                  {/* <LinkArrow /> */}
+                </Link>
+              )
+            })}
+          </nav>
+          <p>© {currentYear} Ozordi Jefferson</p>
+        </div>
+      </footer>
+
     </main>
   )
 }
@@ -547,7 +583,15 @@ function App() {
           />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-          <Route path="/community" element={<PlaceholderPage title="Community" />} />
+          <Route path="/community" element={<CommunityPage />} />
+          <Route
+            path="/community/event/:eventSlug"
+            element={<CommunityDetailPage />}
+          />
+          <Route
+            path="/community/:communitySlug/:eventSlug"
+            element={<CommunityDetailPage />}
+          />
           <Route path="/experience" element={<PlaceholderPage title="Experience" />} />
           <Route path="*" element={<PlaceholderPage title="Page not found" />} />
         </Routes>
