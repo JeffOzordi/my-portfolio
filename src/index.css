@@ -1560,12 +1560,12 @@ p {
 }
 
 .community-detail-heading {
-  max-width: 56rem;
+  max-width: 76rem;
   margin-bottom: clamp(2rem, 5vw, 4rem);
 }
 
 .community-detail-heading h1 {
-  max-width: 11ch;
+  max-width: 12ch;
   margin: 0.7rem 0 0;
   font-family: var(--font-vastago);
   font-size: clamp(3.25rem, 8vw, 7.5rem);

@@ -23,6 +23,26 @@ import devlag3 from "../../../assets/dev-lag3.jpg";
 import devlag4 from "../../../assets/dev-lag4.jpg";
 import devlag5 from "../../../assets/dev-lag5.jpg";
 import devlag6 from "../../../assets/dev-lag6.jpg";
+
+import devajah1 from "../../../assets/653A8958.jpg"
+import devajah2 from "../../../assets/653A8972.jpg"
+import devajah3 from "../../../assets/653A8981 (1).jpg"
+import devajah4 from "../../../assets/653A9009 (1).jpg"
+import devajah5 from "../../../assets/653A9152 (1).jpg"
+import devajah6 from "../../../assets/653A9173.jpg"
+
+import cowrywise1 from "../../../assets/cowry_.jpg";
+import cowrywise2 from "../../../assets/cowry_2.jpg";
+import cowrywise3 from "../../../assets/cowry_3.jpg";
+import cowrywise4 from "../../../assets/cowry_4.jpg";
+import cowrywise5 from "../../../assets/cowry_5.jpg";
+
+import tedx1 from "../../../assets/tedxcu.png";
+import tedx2 from "../../../assets/tedxcu5.png";
+import tedx3 from "../../../assets/tedxcu2.png";
+import tedx4 from "../../../assets/tedxcu3.png";
+import tedx5 from "../../../assets/tedxcu4.png";
+import tedx6 from "../../../assets/tedxcu6.png";
 import projectPlaceholder from "../../../assets/project-placeholder.svg";
 import type {
   CommunityEvent,
@@ -70,6 +90,29 @@ const devlagEventImages = [
   image("devlag-0454", devlag5, "DEVLAG community photograph"),
   image("devlag-0498", devlag6, "DEVLAG community photograph"),
 ];
+const devajahEventImages = [
+  image("devajah-0539", devajah1, "DEVAJAH community photograph"),
+  image("devajah-0322", devajah2, "DEVAJAH community photograph"),
+  image("devajah-0292", devajah3, "DEVAJAH community photograph"),
+  image("devajah-0323", devajah4, "DEVAJAH community photograph"),
+  image("devajah-0454", devajah5, "DEVAJAH community photograph"),
+  image("devajah-0498", devajah6, "DEVAJAH community photograph"),
+];
+const cowryiseUnderTheHoodEventImages = [
+  image("cowryise-0539", cowrywise1, "COWRYISE community photograph"),
+  image("cowryise-0322", cowrywise2, "COWRYISE community photograph"),
+  image("cowryise-0292", cowrywise3, "COWRYISE community photograph"),
+  image("cowryise-0323", cowrywise4, "COWRYISE community photograph"),
+  image("cowryise-0454", cowrywise5, "COWRYISE community photograph"),
+];
+const tedxcuEventImages = [
+  image("tedxcu-0539", tedx1, "TEDx CU community photograph"),
+  image("tedxcu-0322", tedx2, "TEDx CU community photograph"),
+  image("tedxcu-0292", tedx3, "TEDx CU community photograph"),
+  image("tedxcu-0323", tedx4, "TEDx CU community photograph"),
+  image("tedxcu-0454", tedx5, "TEDx CU community photograph"),
+  image("tedxcu-0498", tedx6, "TEDx CU community photograph"),
+];
 
 export const communityEvents: CommunityEvent[] = [
   {
@@ -92,8 +135,8 @@ export const communityEvents: CommunityEvent[] = [
     date: "2026",
     description:
       "A GDG Ajah event bringing developers together for community learning, practical sessions, and collaboration around technology.",
-    coverImage: placeholder("gdg-devfest-ajah-cover", "DEVFEST Ajah event placeholder"),
-    galleryImages: [placeholder("gdg-devfest-ajah-gallery", "DEVFEST Ajah event placeholder")],
+    coverImage: devajahEventImages[5],
+    galleryImages: devajahEventImages.slice(0, 5),
     heightVariant: "medium",
   },
   {
@@ -128,9 +171,9 @@ export const communityEvents: CommunityEvent[] = [
     date: "Community experience",
     description:
       "HSL Weekly Community Meetings are regular engagement sessions designed to connect members across different communities, share updates, discuss ongoing initiatives, encourage collaboration, and strengthen the HSL ecosystem through knowledge sharing, accountability, and collective growth.",
-    coverImage: hslEventImages[3],
+    coverImage: hslEventImages[1],
     galleryImages: hslEventImages.slice(3, 6),
-    heightVariant: "tall",
+    heightVariant: "short",
   },
   {
     id: "hsl-masterclass",
@@ -140,9 +183,9 @@ export const communityEvents: CommunityEvent[] = [
     date: "Community experience",
     description:
       "The HSL 2026 Masterclass was a capacity-building initiative by Hebron Startup Lab. I had the pleasant oppurtunity to co-organise this 2 day series designed to equip members with practical knowledge, industry insights, and essential skills through expert-led sessions, fostering a culture of execution, innovation, and entrepreneurial excellence.",
-    coverImage: hslEventImages[0],
+    coverImage: hslEventImages[7],
     galleryImages: hslEventImages.slice(1, 8),
-    heightVariant: "short",
+    heightVariant: "tall",
   },
   {
     id: "hsl-notion",
@@ -154,7 +197,7 @@ export const communityEvents: CommunityEvent[] = [
       "A collaboration between Hebron Startup Lab and Notion exploring how better documentation and organized workflows support builders and teams.",
     coverImage: hslEventImages[8],
     galleryImages: hslEventImages.slice(6, 8),
-    heightVariant: "tall",
+    heightVariant: "medium",
   },
   {
     id: "cowrywise-cu-session",
@@ -175,19 +218,19 @@ export const communityEvents: CommunityEvent[] = [
     title: "Under the hood at Cowrywise",
     date: "Community experience",
     description:
-      "A community conversation that offers insight into Cowrywise, its product environment, and the people building within financial technology.",
-    coverImage: placeholder("cowrywise-under-cover", "Cowrywise under the hood event placeholder"),
-    galleryImages: [placeholder("cowrywise-under-gallery", "Cowrywise under the hood event placeholder")],
+      "The Cowrywise infrastructure session offered a valuable background perspective on how fin-tech companies design, structure, and scale their systems. It was an opportunity to understand the engineering decisions, architecture, and intentionality behind building reliable, scalable systems, while gaining insights into how thoughtful engineering translates into sustainable business operations.",
+    coverImage: cowryiseUnderTheHoodEventImages[0],
+    galleryImages: cowryiseUnderTheHoodEventImages.slice(0, 4),
     heightVariant: "tall",
   },
   {
     id: "cowrywise-cufs",
     slug: "cufs-cowrywise-cu",
     communityId: "cowrywise",
-    title: "CUFS & Cowrywise CU",
+    title: "Cowrywise CU & CUFS",
     date: "Community experience",
     description:
-      "A community learning experience connecting Covenant University Finance Society members with Cowrywise community conversations.",
+      "A community learning experience connecting Covenant University Finance Society members with Cowrywise community conversations. The event focused on financial literacy, personal growth, and building better habits. We also played a little who want so be a millionare game to test our knowledge of financial literacy.",
     coverImage: placeholder("cowrywise-cufs-cover", "CUFS and Cowrywise CU event placeholder"),
     galleryImages: [placeholder("cowrywise-cufs-gallery", "CUFS and Cowrywise CU event placeholder")],
     heightVariant: "short",
@@ -199,9 +242,9 @@ export const communityEvents: CommunityEvent[] = [
     title: "TEDx CU: XPRESS",
     date: "Community experience",
     description:
-      "An independent TEDx CU experience centered on ideas, storytelling, and the exchange of perspectives.",
-    coverImage: placeholder("tedx-xpress-cover", "TEDx CU XPRESS event placeholder"),
-    galleryImages: [placeholder("tedx-xpress-gallery", "TEDx CU XPRESS event placeholder")],
+      "TEDxCU XPRESS was a reminder that expression is more than finding your voice; it is having the courage to use it authentically. Whether through creativity, leadership, culture, storytelling, or everyday actions, we should strive to live and communicate in ways that genuinely reflect who we are.",
+    coverImage: tedxcuEventImages[0],
+    galleryImages: tedxcuEventImages.slice(1, 6 ),
     organizer: "TEDx Covenant University",
     heightVariant: "tall",
   },
