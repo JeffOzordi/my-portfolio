@@ -43,6 +43,9 @@ import tedx3 from "../../../assets/tedxcu2.png";
 import tedx4 from "../../../assets/tedxcu3.png";
 import tedx5 from "../../../assets/tedxcu4.png";
 import tedx6 from "../../../assets/tedxcu6.png";
+
+import apiConfig1 from "../../../assets/api-conf.jpg";
+import apiConfig2 from "../../../assets/api-conf1.jpg";
 import projectPlaceholder from "../../../assets/project-placeholder.svg";
 import type {
   CommunityEvent,
@@ -105,6 +108,11 @@ const cowryiseUnderTheHoodEventImages = [
   image("cowryise-0323", cowrywise4, "COWRYISE community photograph"),
   image("cowryise-0454", cowrywise5, "COWRYISE community photograph"),
 ];
+const apiConfigEventImages = [
+  image("api-config-0539", apiConfig1, "API Config Lagos event photograph"),
+  image("api-config-0322", apiConfig2, "API Config Lagos event photograph"),
+];
+
 const tedxcuEventImages = [
   image("tedxcu-0539", tedx1, "TEDx CU community photograph"),
   image("tedxcu-0322", tedx2, "TEDx CU community photograph"),
@@ -282,8 +290,8 @@ export const communityEvents: CommunityEvent[] = [
     date: "2026",
     description:
       "An independent API-focused developer event in Lagos centered on API architecture, tooling, and the practical work of building connected products.",
-    coverImage: placeholder("api-config-cover", "API Config Lagos event placeholder"),
-    galleryImages: [placeholder("api-config-gallery", "API Config Lagos event placeholder")],
+    coverImage: apiConfigEventImages[0],
+    galleryImages: apiConfigEventImages.slice(0, 2),
     organizer: "API Conference",
     heightVariant: "short",
   },

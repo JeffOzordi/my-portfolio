@@ -894,6 +894,209 @@ p {
   font-size: 0.75rem;
 }
 
+.closing-panel-heading {
+  max-width: 62rem;
+}
+
+.availability-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  margin-bottom: 1.25rem;
+  padding: 0.42rem 0.72rem;
+  border: 1px solid rgba(247, 245, 241, 0.18);
+  border-radius: 999px;
+  color: rgba(247, 245, 241, 0.82);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.availability-badge span {
+  width: 0.42rem;
+  height: 0.42rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #a8c59c;
+  box-shadow: 0 0 0 3px rgba(168, 197, 156, 0.1);
+}
+
+.closing-panel-copy {
+  max-width: 40rem;
+  display: grid;
+  gap: 1.25rem;
+  color: rgba(247, 245, 241, 0.78);
+}
+
+.closing-email {
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(247, 245, 241, 0.12);
+}
+
+.closing-email > span {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: rgba(247, 245, 241, 0.48);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.closing-email > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.closing-email a {
+  overflow-wrap: anywhere;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.closing-email button {
+  flex: 0 0 auto;
+  padding: 0.42rem 0.65rem;
+  border: 1px solid rgba(247, 245, 241, 0.18);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ivory);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.closing-location {
+  color: rgba(247, 245, 241, 0.48);
+  font-size: 0.76rem;
+}
+
+.closing-panel-actions {
+  margin-top: 0.25rem;
+}
+
+.conversation-trigger {
+  border: 0;
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.conversation-trigger:hover {
+  background: #d6b1a9;
+  border-color: #d6b1a9;
+  color: var(--ink);
+}
+
+.conversation-backdrop {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  overflow-y: auto;
+  background: rgba(23, 22, 21, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.conversation-popout {
+  width: min(36rem, 100%);
+  max-height: calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--ivory);
+  color: var(--ink);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+}
+
+.conversation-popout-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.conversation-popout-header h2 {
+  max-width: 26rem;
+  margin: 0.35rem 0 1.5rem;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.conversation-close {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.conversation-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.conversation-options a {
+  min-height: 3.25rem;
+  box-sizing: border-box;
+}
+
+.cv-download-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  box-sizing: border-box;
+  padding: 0.62rem 0.92rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cv-download-button:hover {
+  border-color: var(--wine);
+  background: var(--wine);
+  color: var(--ivory);
+}
+
+.desktop-cv-button {
+  min-height: 2.35rem;
+  padding: 0.45rem 0.72rem;
+  font-size: 0.68rem;
+}
+
+.home-header .desktop-cv-button {
+  border-color: rgba(247, 245, 241, 0.65);
+  color: var(--ivory);
+}
+
+.hero-cv-button {
+  border-color: rgba(247, 245, 241, 0.65);
+  color: var(--ivory);
+}
+
+.hero-details-2 {
+  align-items: flex-end;
+}
+
 .site-footer {
   padding: 0 0 2rem;
 }
@@ -928,6 +1131,148 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+}
+
+.experience-intro-shell {
+  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.experience-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.75fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: end;
+}
+
+.experience-intro h1,
+.experience-intro-shell h1 {
+  max-width: 11em;
+  margin: 0.45rem 0 0;
+  font-size: clamp(3.3rem, 8vw, 7.5rem);
+  line-height: 0.84;
+  letter-spacing: -0.065em;
+}
+
+.experience-intro-side {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  color: rgba(17, 17, 17, 0.68);
+}
+
+.experience-intro-side .cv-download-button {
+  margin-top: 0.25rem;
+}
+
+.experience-list-shell {
+  border-top: 1px solid var(--line);
+}
+
+.experience-entry {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(9rem, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(1rem, 4vw, 3.5rem);
+  padding: clamp(2.5rem, 6vw, 5.5rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.experience-index {
+  color: var(--wine);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.experience-meta {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.experience-content {
+  max-width: 48rem;
+}
+
+.experience-content h2 {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+
+.experience-role {
+  margin-top: 0.55rem;
+  color: var(--wine);
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+}
+
+.experience-description {
+  max-width: 42rem;
+  margin-top: 1.25rem;
+  color: rgba(17, 17, 17, 0.72);
+}
+
+.experience-contributions {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-contributions li {
+  position: relative;
+  padding-left: 1rem;
+  color: rgba(17, 17, 17, 0.78);
+}
+
+.experience-contributions li::before {
+  content: '';
+  position: absolute;
+  top: 0.72em;
+  left: 0;
+  width: 0.32rem;
+  height: 1px;
+  background: var(--wine);
+}
+
+.experience-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-technologies li {
+  padding: 0.38rem 0.58rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+}
+
+.experience-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1.5rem;
+  color: var(--wine);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.mobile-menu-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .projects-shell,
@@ -1849,6 +2194,39 @@ p {
     width: min(100% - 1.2rem, 1200px);
   }
 
+  .conversation-options {
+    grid-template-columns: 1fr;
+  }
+
+  .conversation-popout {
+    max-height: calc(100dvh - max(2rem, env(safe-area-inset-top) + env(safe-area-inset-bottom)));
+  }
+
+  .experience-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-entry {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .experience-meta {
+    grid-column: 2;
+  }
+
+  .experience-content {
+    grid-column: 2;
+  }
+
+  .experience-index {
+    grid-row: 1 / span 2;
+  }
+
+  .closing-email > div {
+    align-items: flex-start;
+  }
+
   .header-inner {
     min-height: 4.5rem;
   }
@@ -1862,6 +2240,10 @@ p {
   }
 
   .home-header .desktop-cta {
+    display: none;
+  }
+
+  .desktop-cv-button {
     display: none;
   }
 
@@ -1961,6 +2343,14 @@ p {
 }
 
 @media (max-width: 960px) {
+  .experience-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-entry {
+    grid-template-columns: 2.5rem minmax(8rem, 0.55fr) minmax(0, 1.45fr);
+  }
+
   .case-study-content {
     grid-template-columns: minmax(11rem, 0.7fr) minmax(0, 1.3fr);
     gap: 2rem;

@@ -1,11 +1,27 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { navItems } from '../data/portfolio'
 import { LinkArrow } from './LinkArrow'
+import { CvDownload } from './CvDownload'
 
 export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false)
   const isHome = useLocation().pathname === '/'
+  const navigate = useNavigate()
+
+  const goToContact = () => {
+    setMenuOpen(false)
+    if (isHome) {
+      window.requestAnimationFrame(() => {
+        document.querySelector('#contact')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        })
+      })
+      return
+    }
+    navigate('/#contact')
+  }
 
   useEffect(() => {
     if (!menuOpen) {
@@ -50,10 +66,15 @@ export function Navigation() {
         </nav>
 
         <div className="header-actions">
-          <a href="#contact" className="primary-button desktop-cta arrow-link">
+          <CvDownload className="desktop-cv-button" />
+          <button
+            type="button"
+            onClick={goToContact}
+            className="primary-button desktop-cta arrow-link"
+          >
             Contact
             <LinkArrow />
-          </a>
+          </button>
 
           <button
             type="button"
@@ -93,14 +114,17 @@ export function Navigation() {
             ))}
           </nav>
 
-          <a
-            href="#contact"
-            className="primary-button arrow-link"
-            onClick={() => setMenuOpen(false)}
-          >
-            Let&apos;s connect
-            <LinkArrow />
-          </a>
+          <div className="mobile-menu-actions">
+            <CvDownload />
+            <button
+              type="button"
+              className="primary-button arrow-link"
+              onClick={goToContact}
+            >
+              Let&apos;s connect
+              <LinkArrow />
+            </button>
+          </div>
         </div>
       </div>
     </header>

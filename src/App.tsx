@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Navigation } from './components/Navigation'
@@ -9,11 +9,12 @@ import { ProjectDetailPage } from './components/ProjectDetailPage'
 import { IntroLoader } from './components/IntroLoader'
 import { CommunityPage } from './components/CommunityPage'
 import { CommunityDetailPage } from './components/CommunityDetailPage'
+import { ExperiencePage } from './components/ExperiencePage'
+import { PageEnd } from './components/PageEnd'
 import {
   featuredProjects,
   projectCategories,
   projects,
-  socialLinks,
   type ProjectFilter,
 } from './data/portfolio'
 import {
@@ -24,8 +25,6 @@ import {
 import portraitImage from './assets/me-cutout.png'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const currentYear = new Date().getFullYear()
 
 const placeholderReveals: ScrollReveal[] = [
   {
@@ -55,79 +54,6 @@ function PlaceholderPage({ title }: { title: string }) {
         </div>
       </section>
     </main>
-  )
-}
-
-function ContactCta() {
-  const [isExpanded, setIsExpanded] = useState(false)
-  const isTouchDevice =
-    typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches
-
-  const handleMainClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!isTouchDevice || isExpanded) {
-      return
-    }
-
-    event.preventDefault()
-    setIsExpanded(true)
-  }
-
-  const handleBlur = (event: React.FocusEvent<HTMLDivElement>) => {
-    const nextTarget = event.relatedTarget as Node | null
-
-    if (nextTarget && event.currentTarget.contains(nextTarget)) {
-      return
-    }
-
-    setIsExpanded(false)
-  }
-
-  return (
-    <div
-      className={`contact-cta-group${isExpanded ? ' expanded' : ''}`}
-      onMouseEnter={() => setIsExpanded(true)}
-      onMouseLeave={() => setIsExpanded(false)}
-      onFocus={() => setIsExpanded(true)}
-      onBlur={handleBlur}
-      aria-expanded={isExpanded}
-    >
-      <a
-        className="primary-button arrow-link"
-        onClick={handleMainClick}
-      >
-        Start a conversation
-      </a>
-
-      <a
-        href="https://wa.me/2349133644912"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="primary-button contact-cta-option"
-        aria-label="Open WhatsApp chat"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true" className="contact-cta-icon">
-          <path
-            d="M12.04 2.5A9.48 9.48 0 0 0 3.1 15.53L2.2 21l5.62-1.52a9.48 9.48 0 1 0 4.22-16.98Zm0 17.36a7.83 7.83 0 0 1-3.98-1.09l-.28-.17-3.33.9.89-3.25-.18-.33a7.84 7.84 0 1 1 6.88 3.94Zm4.36-5.8c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.17.24-.66.78-.8.94-.15.16-.3.18-.55.06-.24-.12-1.02-.38-1.95-1.21-.72-.64-1.21-1.43-1.35-1.67-.14-.24-.02-.37.1-.49.1-.1.24-.27.37-.4.12-.13.16-.24.24-.39.08-.15.04-.28-.02-.39-.06-.12-.54-1.29-.74-1.75-.2-.46-.4-.39-.54-.39h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2.02 0 1.2.86 2.34.98 2.5.12.16 1.68 2.57 4.08 3.6.57.25 1.02.4 1.37.51.57.18 1.09.16 1.5.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.03.14-1.14-.07-.11-.22-.18-.46-.3Z"
-            fill="currentColor"
-          />
-        </svg>
-        WhatsApp
-      </a>
-
-      <a
-        href="mailto:jeffozordi@gmail.com"
-        className="primary-button contact-cta-option"
-        aria-label="Send an email"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true" className="contact-cta-icon">
-          <path
-            d="M3 6.75A2.75 2.75 0 0 1 5.75 4h12.5A2.75 2.75 0 0 1 21 6.75v10.5A2.75 2.75 0 0 1 18.25 20H5.75A2.75 2.75 0 0 1 3 17.25V6.75Zm2.2-.75 6.8 5.18 6.8-5.18H5.2Zm13.55 2.09-6.2 4.71a1 1 0 0 1-1.1 0L5.25 8.09v9.16c0 .41.34.75.75.75h12.5c.41 0 .75-.34.75-.75V8.09Z"
-            fill="currentColor"
-          />
-        </svg>
-        Email
-      </a>
-    </div>
   )
 }
 
@@ -264,13 +190,14 @@ function HomePage({ introStarted }: { introStarted: boolean }) {
 
           <div className="hero-details">
             <p className="hero-positioning">
-              Where technology meets product thinking.
+              Where technology meets <br></br> product thinking.
             </p>
           </div>
           <div className="hero-details-2">
             <a href="#projects" className="hero-work-link">
               Explore Work <span aria-hidden="true">↓</span>
             </a>
+            {/* <CvDownload className="hero-cv-button" /> */}
           </div>
         </div>
       </section>
@@ -362,57 +289,6 @@ function HomePage({ introStarted }: { introStarted: boolean }) {
         </div>
       </section>
 
-      <section className="section-shell" id="contact">
-        <div className="container">
-          <div className="closing-panel">
-            <p className="eyebrow" data-reveal="up">Connect</p>
-            <h2 data-reveal="up" style={{ transitionDelay: '70ms' }}>Let&apos;s build something thoughtful.</h2>
-            <p data-reveal="up" style={{ transitionDelay: '140ms' }}>
-              If you&apos;re working on something meaningful, collaborating with
-              people who care, or looking for someone who can move between ideas
-              and execution, I&apos;d love to connect.
-            </p>
-            <div data-reveal="up" style={{ transitionDelay: '210ms' }}>
-              <ContactCta />
-            </div>
-            <ul className="social-links" aria-label="Social links" data-reveal="up" style={{ transitionDelay: '280ms' }}>
-              {socialLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="arrow-link"
-                  >
-                    {link.label}
-                    <LinkArrow />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <div className="footer-brand">
-            <Link to="/">Ozordi Jefferson</Link>
-          </div>
-          <nav className="footer-nav" aria-label="Footer navigation">
-            {['Home', 'Projects', 'Community', 'Experience'].map((label, index) => {
-              const route = ['/', '/projects', '/community', '/experience'][index]
-              return (
-                <Link key={label} to={route} className="arrow-link">
-                  {label}
-                  {/* <LinkArrow /> */}
-                </Link>
-              )
-            })}
-          </nav>
-          <p>© {currentYear} Ozordi Jefferson</p>
-        </div>
-      </footer>
     </main>
   )
 }
@@ -501,59 +377,28 @@ function ProjectsPage() {
         </div>
       </section>
 
-      <section className="section-shell" id="contact">
-        <div className="container">
-          <div className="closing-panel">
-            <p className="eyebrow" data-reveal="up">Connect</p>
-            <h2 data-reveal="up" style={{ transitionDelay: '70ms' }}>Let&apos;s build something thoughtful.</h2>
-            <p data-reveal="up" style={{ transitionDelay: '140ms' }}>
-              If you&apos;re working on something meaningful, collaborating with
-              people who care, or looking for someone who can move between ideas
-              and execution, I&apos;d love to connect.
-            </p>
-            <div data-reveal="up" style={{ transitionDelay: '210ms' }}>
-              <ContactCta />
-            </div>
-            <ul className="social-links" aria-label="Social links" data-reveal="up" style={{ transitionDelay: '280ms' }}>
-              {socialLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="arrow-link"
-                  >
-                    {link.label}
-                    <LinkArrow />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <div className="footer-brand">
-            <Link to="/">Ozordi Jefferson</Link>
-          </div>
-          <nav className="footer-nav" aria-label="Footer navigation">
-            {['Home', 'Projects', 'Community', 'Experience'].map((label, index) => {
-              const route = ['/', '/projects', '/community', '/experience'][index]
-              return (
-                <Link key={label} to={route} className="arrow-link">
-                  {label}
-                  {/* <LinkArrow /> */}
-                </Link>
-              )
-            })}
-          </nav>
-          <p>© {currentYear} Ozordi Jefferson</p>
-        </div>
-      </footer>
-
     </main>
   )
+}
+
+function RouteScrollManager() {
+  const location = useLocation()
+
+  useEffect(() => {
+    if (location.hash) {
+      window.requestAnimationFrame(() => {
+        document.querySelector(location.hash)?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        })
+      })
+      return
+    }
+
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [location.pathname, location.hash])
+
+  return null
 }
 
 function App() {
@@ -569,6 +414,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <RouteScrollManager />
       <div
         ref={appContentRef}
         className="app-content"
@@ -592,9 +438,10 @@ function App() {
             path="/community/:communitySlug/:eventSlug"
             element={<CommunityDetailPage />}
           />
-          <Route path="/experience" element={<PlaceholderPage title="Experience" />} />
+          <Route path="/experience" element={<ExperiencePage />} />
           <Route path="*" element={<PlaceholderPage title="Page not found" />} />
         </Routes>
+        <PageEnd />
       </div>
       {showIntro && (
         <IntroLoader

@@ -36,6 +36,7 @@ export function IntroLoader({
       return undefined
     }
 
+
     const pageContent = contentRef.current
     const previousOverflow = document.body.style.overflow
     const reduceMotion = window.matchMedia(
