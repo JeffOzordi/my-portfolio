@@ -194,7 +194,7 @@ export const projects: Project[] = [
       "Argon2 password hashing",
     ],
 
-    liveUrl: undefined,
+    liveUrl: "https://credence-front-end.vercel.app/",
 
     coverImage: credence_dashboard,
 

@@ -40,9 +40,12 @@ const experiences: Experience[] = [
       'SQLAlchemy',
       'JWT',
     ],
+     links: [
+      { label: 'Visit Credence', href: 'https://credence-front-end.vercel.app/' },
+    ],
   },
   {
-    date: 'January 2026',
+    date: 'January 2026 – Present',
     location: 'Covenant University',
     organization: 'Hebron Startup Lab',
     role: 'Technical Project Manager',
