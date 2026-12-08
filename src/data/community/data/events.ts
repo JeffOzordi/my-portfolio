@@ -46,6 +46,10 @@ import tedx6 from "../../../assets/tedxcu6.png";
 
 import apiConfig1 from "../../../assets/api-conf.jpg";
 import apiConfig2 from "../../../assets/api-conf1.jpg";
+
+import notion from "../../../assets/notion.jpg";
+
+import beza from "../../../assets/beza.jpg";
 import projectPlaceholder from "../../../assets/project-placeholder.svg";
 import type {
   CommunityEvent,
@@ -121,6 +125,12 @@ const tedxcuEventImages = [
   image("tedxcu-0454", tedx5, "TEDx CU community photograph"),
   image("tedxcu-0498", tedx6, "TEDx CU community photograph"),
 ];
+const bezaEventImages = [
+  image("beza-0539", beza, "BEZA community photograph"),
+];
+const notionEventImages = [
+  image("notion-0539", notion, "NOTION community photograph"),
+];
 
 export const communityEvents: CommunityEvent[] = [
   {
@@ -167,8 +177,8 @@ export const communityEvents: CommunityEvent[] = [
     date: "Community experience",
     description:
       "A Hebron Startup Lab collaboration with Beza focused on educating creators about what it takes to succeed in the space: navigating brand deals, gaining visibility maintianing viewership and relevance.",
-    coverImage: hslEventImages[0],
-    galleryImages: hslEventImages.slice(0, 3),
+    coverImage: bezaEventImages[0],
+    galleryImages: bezaEventImages.slice(0, 3),
     heightVariant: "medium",
   },
   {
@@ -203,8 +213,8 @@ export const communityEvents: CommunityEvent[] = [
     date: "Community experience",
     description:
       "A collaboration between Hebron Startup Lab and Notion exploring how better documentation and organized workflows support builders and teams.",
-    coverImage: hslEventImages[8],
-    galleryImages: hslEventImages.slice(6, 8),
+    coverImage: notionEventImages[0],
+    galleryImages: notionEventImages.slice(0),
     heightVariant: "medium",
   },
   {

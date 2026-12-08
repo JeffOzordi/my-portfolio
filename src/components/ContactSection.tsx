@@ -46,48 +46,55 @@ export function ContactSection() {
       <section className="section-shell contact-section" id="contact" aria-labelledby="contact-heading">
         <div className="container">
           <div className="closing-panel">
-            <div className="closing-panel-heading" data-reveal="up">
-              {/* <p className="availability-badge">
-                <span aria-hidden="true" />
-                Available for opportunities
-              </p> */}
-              {/* <p className="eyebrow">Connect</p> */}
-              <h2 id="contact-heading">Let&apos;s build something thoughtful.</h2>
-            </div>
+            <div className="closing-panel-content">
+              <div className="closing-panel-intro" data-reveal="up">
+                <div className="closing-panel-heading">
+                  <h2 id="contact-heading">Let&apos;s build something thoughtful.</h2>
+                </div>
+                <p>
+                  I&apos;m open to software engineering opportunities, product and
+                  technology projects, collaborations, and interesting conversations.
+                </p>
+              </div>
 
-            <div className="closing-panel-copy" data-reveal="up" style={{ transitionDelay: '100ms' }}>
-              <p>
-                I&apos;m open to software engineering opportunities, product and
-                technology projects, collaborations, and interesting conversations.
-              </p>
-              <div className="closing-email">
-                <span>Email</span>
-                <div>
-                  <a href={`mailto:${PROFESSIONAL_EMAIL}`}>{PROFESSIONAL_EMAIL}</a>
-                  <button type="button" onClick={copyEmail}>
-                    {copyStatus === 'copied'
-                      ? 'Copied'
-                      : copyStatus === 'error'
-                        ? 'Copy failed'
-                        : 'Copy'}
+              <div
+                className="closing-panel-contact"
+                data-reveal="up"
+                style={{ transitionDelay: '100ms' }}
+              >
+                <div className="closing-email">
+                  <span>Email</span>
+                  <div>
+                    <a href={`mailto:${PROFESSIONAL_EMAIL}`}>{PROFESSIONAL_EMAIL}</a>
+                    <button type="button" onClick={copyEmail}>
+                      {copyStatus === 'copied'
+                        ? 'Copied'
+                        : copyStatus === 'error'
+                          ? 'Copy failed'
+                          : 'Copy'}
+                    </button>
+                  </div>
+                </div>
+                <p className="closing-location">Based in Lagos, Nigeria · WAT (UTC+1)</p>
+                <div className="closing-panel-actions">
+                  <button
+                    type="button"
+                    className="primary-button conversation-trigger"
+                    onClick={() => setConversationOpen(true)}
+                    aria-haspopup="dialog"
+                  >
+                    Start a conversation
                   </button>
                 </div>
               </div>
-              <p className="closing-location">Based in Lagos, Nigeria · WAT (UTC+1)</p>
             </div>
 
-            <div className="closing-panel-actions" data-reveal="up" style={{ transitionDelay: '180ms' }}>
-              <button
-                type="button"
-                className="primary-button conversation-trigger"
-                onClick={() => setConversationOpen(true)}
-                aria-haspopup="dialog"
-              >
-                Start a conversation
-              </button>
-            </div>
-
-            <ul className="social-links" aria-label="Social links" data-reveal="up" style={{ transitionDelay: '260ms' }}>
+            <ul
+              className="social-links"
+              aria-label="Social links"
+              data-reveal="up"
+              style={{ transitionDelay: '200ms' }}
+            >
               {socialLinks.map((link) => (
                 <li key={link.label}>
                   <a
