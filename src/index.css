@@ -955,7 +955,7 @@ p {
 .closing-panel-contact {
   display: grid;
   gap: 1.4rem;
-  padding-left: clamp(1.5rem, 4vw, 4rem);
+  padding-left: clamp(1.5rem, 3vw, 3rem);
   border-left: 1px solid rgba(247, 245, 241, 0.16);
 }
 
