@@ -1,145 +1,169 @@
-import { useRef } from 'react'
-import { useGsapScrollReveals, type ScrollReveal } from '../hooks/useScrollReveals'
-import { CvDownload } from './CvDownload'
-import { LinkArrow } from './LinkArrow'
+import { motion, useReducedMotion } from 'framer-motion'
+import './ExperiencePage.css'
 
-type Experience = {
-  date: string
+type ExperienceEntry = {
+  period: string
   location: string
-  organization: string
   role: string
+  organization: string
   description: string
   contributions: string[]
   technologies: string[]
-  links?: Array<{ label: string; href: string }>
 }
 
-const experiences: Experience[] = [
+const experiences: ExperienceEntry[] = [
   {
-    date: 'November 2026 – Present',
-    location: 'Nigeria',
-    organization: 'Credence',
-    role: 'Front-End Engineer',
+    period: 'Month YYYY – Present',
+    location: 'City, Country',
+    role: 'Role title',
+    organization: 'Organisation name',
     description:
-      'Credence is a business credit-management platform being built to help businesses manage debtors, monitor outstanding obligations and improve credit-management processes.',
+      'A short description of the organisation and the context for this role will appear here.',
     contributions: [
-      'Building frontend interfaces and workflows with React and TypeScript.',
-      'Integrating FastAPI services and managing application data and server state.',
-      'Implementing authentication, business onboarding and dashboard experiences.',
-      'Working across product requirements and backend contracts to deliver usable business functionality.',
+      'A concise summary of an achievement or responsibility will appear here.',
+      'A second achievement or responsibility will appear here.',
+      'A further contribution will appear here.',
     ],
-    technologies: [
-      'React',
-      'TypeScript',
-      'Vite',
-      'Tailwind CSS',
-      'TanStack Query',
-      'Axios',
-      'React Router',
-      'FastAPI',
-      'SQLAlchemy',
-      'JWT',
-    ],
-     links: [
-      { label: 'Visit Credence', href: 'https://credence-front-end.vercel.app/' },
-    ],
+    technologies: ['Technology', 'Framework', 'Tooling'],
   },
   {
-    date: 'January 2026 – Present',
-    location: 'Covenant University',
-    organization: 'Hebron Startup Lab',
-    role: 'Technical Project Manager',
+    period: 'Month YYYY – Month YYYY',
+    location: 'City, Country',
+    role: 'Role title',
+    organization: 'Organisation name',
     description:
-      'A community platform and startup ecosystem supporting builders as they develop ideas, coordinate work and turn entrepreneurial initiatives into tangible projects.',
+      'A short description of the organisation and the context for this role will appear here.',
     contributions: [
-      'Coordinated delivery of HSL Hub by translating community and product needs into actionable work.',
-      'Created clearer structures for communication, task ownership and progress tracking.',
-      'Supported technical contributors while maintaining product direction, priorities and momentum.',
-      'Contributed to operational organization across the startup community and its programs.',
+      'A concise summary of an achievement or responsibility will appear here.',
+      'A second achievement or responsibility will appear here.',
+      'A further contribution will appear here.',
     ],
-    technologies: ['Notion', 'Figma', 'Google Workspace', 'Telegram'],
-    links: [
-      { label: 'Visit HSL Hub', href: 'https://hsl-hub-lime.vercel.app/' },
-    ],
+    technologies: ['Technology', 'Framework', 'Tooling'],
   },
 ]
 
-const experienceReveals: ScrollReveal[] = [
-  {
-    trigger: '.experience-intro',
-    targets: '.experience-intro > *',
-    from: { x: -14, y: 10 },
-    stagger: 0.07,
+const revealEase = [0.22, 1, 0.36, 1] as const
+
+const entryVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.075 },
   },
-  {
-    trigger: '.experience-list',
-    targets: '.experience-entry',
-    from: { y: 24 },
-    stagger: 0.12,
+}
+
+const itemVariants = {
+  hidden: { y: 12, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.48, ease: revealEase },
   },
-]
+}
 
 export function ExperiencePage() {
-  const revealScopeRef = useRef<HTMLElement | null>(null)
-  useGsapScrollReveals(revealScopeRef, experienceReveals)
+  const reduceMotion = useReducedMotion()
+  const initial = reduceMotion ? false : 'hidden'
 
   return (
-    <main ref={revealScopeRef} className="page-shell experience-shell">
-      <section className="section-shell experience-intro-shell">
-        <div className="container experience-intro">
-          <div>
-            <p className="eyebrow">Experience</p>
-            <h1>Where I&apos;ve contributed.</h1>
-          </div>
-          <div className="experience-intro-side">
-            <p>
-              Work across software products, technical projects and startup
-              communities—where ownership, coordination and product thinking meet.
-            </p>
-            <CvDownload />
-          </div>
+    <main className="page-shell experience-page">
+      <section
+        className="experience-intro"
+        aria-labelledby="experience-heading"
+      >
+        <div className="experience-container">
+          <motion.div
+            className="experience-intro-copy"
+            initial={initial}
+            animate={reduceMotion ? undefined : 'visible'}
+            variants={entryVariants}
+          >
+            <motion.h1 id="experience-heading" variants={itemVariants}>
+              Experience
+            </motion.h1>
+            <motion.p variants={itemVariants}>
+              Where I&apos;ve contributed to products and teams, and the work I
+              owned along the way.
+            </motion.p>
+            <motion.a
+              className="experience-resume"
+              href="/Jeff_Ozordi_Resume..pdf"
+              target="_blank"
+              rel="noreferrer"
+              variants={itemVariants}
+            >
+              Full résumé
+              <span aria-hidden="true">↗</span>
+            </motion.a>
+          </motion.div>
         </div>
       </section>
 
-      <section className="experience-list-shell">
-        <div className="container experience-list">
+      <section
+        className="experience-list-section"
+        aria-label="Professional experience"
+      >
+        <ol className="experience-list">
           {experiences.map((experience, index) => (
-            <article className="experience-entry" key={experience.organization}>
-              <div className="experience-index">0{index + 1}</div>
-              <div className="experience-meta">
-                <p>{experience.date}</p>
-                <p>{experience.location}</p>
-              </div>
+            <motion.li
+              className="experience-entry"
+              key={`${experience.role}-${index}`}
+              initial={initial}
+              whileInView={reduceMotion ? undefined : 'visible'}
+              viewport={{ once: true, amount: 0.12 }}
+              variants={entryVariants}
+            >
+              <motion.div
+                className="experience-meta"
+                variants={itemVariants}
+              >
+                <span className="experience-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <div className="experience-meta-details">
+                  <p>{experience.period}</p>
+                  <p>{experience.location}</p>
+                </div>
+              </motion.div>
+
               <div className="experience-content">
-                <h2>{experience.organization}</h2>
-                <p className="experience-role">{experience.role}</p>
-                <p className="experience-description">{experience.description}</p>
+                <motion.h2 variants={itemVariants}>
+                  {experience.role}
+                  <span className="experience-organization">
+                    , {experience.organization}
+                  </span>
+                </motion.h2>
+                <motion.p
+                  className="experience-description"
+                  variants={itemVariants}
+                >
+                  {experience.description}
+                </motion.p>
+
                 <ul className="experience-contributions">
                   {experience.contributions.map((contribution) => (
-                    <li key={contribution}>{contribution}</li>
+                    <motion.li key={contribution} variants={itemVariants}>
+                      {contribution}
+                    </motion.li>
                   ))}
                 </ul>
-                <ul className="experience-technologies" aria-label="Technologies">
-                  {experience.technologies.map((technology) => (
-                    <li key={technology}>{technology}</li>
+
+                <ul
+                  className="experience-technologies"
+                  aria-label="Technologies"
+                >
+                  {experience.technologies.map((technology, tagIndex) => (
+                    <motion.li
+                      key={`${technology}-${tagIndex}`}
+                      variants={itemVariants}
+                    >
+                      {technology}
+                    </motion.li>
                   ))}
                 </ul>
-                {experience.links?.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="experience-link arrow-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {link.label}
-                    <LinkArrow />
-                  </a>
-                ))}
               </div>
-            </article>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </section>
     </main>
   )

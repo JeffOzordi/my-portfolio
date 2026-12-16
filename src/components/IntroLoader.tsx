@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type RefObject } from 'react'
-import { gsap } from 'gsap'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 
 const greetings = [
   { text: 'Hello', lang: 'en' },
@@ -12,218 +12,141 @@ const greetings = [
   { text: 'Báwo ni', lang: 'yo' },
 ]
 
-const initialCurtainPath = 'M0 0 H100 V100 C75 103 25 103 0 100 Z'
-const liftedCurtainPath = 'M0 0 H100 V-14 C75 -11 25 -11 0 -14 Z'
-
 type IntroLoaderProps = {
-  contentRef: RefObject<HTMLDivElement | null>
   onExitStart: () => void
   onComplete: () => void
 }
 
 export function IntroLoader({
-  contentRef,
   onExitStart,
   onComplete,
 }: IntroLoaderProps) {
   const loaderRef = useRef<HTMLDivElement | null>(null)
   const [activeGreeting, setActiveGreeting] = useState(0)
+  const [phase, setPhase] = useState<'greeting' | 'cover' | 'exit'>('greeting')
+  const reduceMotion = useReducedMotion()
+  const exitStartedRef = useRef(false)
+  const completeRef = useRef(false)
 
   useEffect(() => {
-    const loader = loaderRef.current
-
-    if (!loader) {
-      return undefined
-    }
-
-
-    const pageContent = contentRef.current
     const previousOverflow = document.body.style.overflow
-    const reduceMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
-    let hasStartedExit = false
-    let hasCompleted = false
-
     document.body.style.overflow = 'hidden'
 
-    const startExit = () => {
-      if (hasStartedExit) {
-        return
-      }
-
-      hasStartedExit = true
-      onExitStart()
-    }
-
-    const complete = () => {
-      if (hasCompleted) {
-        return
-      }
-
-      startExit()
-      if (pageContent) {
-        gsap.set(pageContent, { clearProps: 'transform,opacity' })
-      }
-      hasCompleted = true
-      onComplete()
-    }
-
-    const fallbackTimer = window.setTimeout(
-      complete,
-      reduceMotion ? 1800 : 6000,
-    )
-
-    let context: gsap.Context | undefined
-
-    try {
-      context = gsap.context(() => {
-        const greetingElements =
-          gsap.utils.toArray<HTMLElement>('.intro-loader-greeting')
-        const greetingGroup = loader.querySelector('.intro-loader-greetings')
-        const curtainPath = loader.querySelector('.intro-loader-curtain path')
-
-        if (!greetingGroup || !curtainPath || greetingElements.length === 0) {
-          complete()
-          return
-        }
-
-        gsap.set(greetingElements, { autoAlpha: 0, y: 8 })
-
-        const timeline = gsap.timeline({ onComplete: complete })
-
-        if (reduceMotion) {
-          setActiveGreeting(0)
-          timeline
-            .to(greetingElements[0], {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.12,
-              ease: 'power2.out',
-            })
-            .to({}, { duration: 0.32 })
-            .to(greetingGroup, { autoAlpha: 0, duration: 0.08 })
-            .addLabel('curtain-exit')
-            .call(startExit, [], 'curtain-exit')
-
-          if (pageContent) {
-            timeline
-              .set(pageContent, { y: 10 }, 'curtain-exit')
-              .to(
-                pageContent,
-                {
-                  y: 0,
-                  duration: 0.28,
-                  ease: 'power2.out',
-                  clearProps: 'transform',
-                },
-                'curtain-exit',
-              )
-          }
-
-          timeline.to(
-            curtainPath,
-            {
-              attr: { d: liftedCurtainPath },
-              duration: 0.28,
-              ease: 'power2.inOut',
-            },
-            'curtain-exit',
-          )
-
-          return
-        }
-
-        greetings.forEach((_, index) => {
-          timeline
-            .call(() => setActiveGreeting(index))
-            .to(greetingElements[index], {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.18,
-              ease: 'power2.out',
-            })
-            .to(
-              greetingElements[index],
-              {
-                autoAlpha: 0,
-                y: -8,
-                duration: 0.1,
-                ease: 'power1.in',
-              },
-              '+=0.08',
-            )
-        })
-
-        timeline
-          .to(greetingGroup, { autoAlpha: 0, duration: 0.1 })
-          .addLabel('curtain-exit')
-          .call(startExit, [], 'curtain-exit')
-
-        if (pageContent) {
-          timeline
-            .set(pageContent, { y: 56 }, 'curtain-exit')
-            .to(
-              pageContent,
-              {
-                y: 0,
-                duration: 0.78,
-                ease: 'power3.out',
-                clearProps: 'transform',
-              },
-              'curtain-exit',
-            )
-        }
-
-        timeline.to(
-          curtainPath,
-          {
-            attr: { d: liftedCurtainPath },
-            duration: 0.78,
-            ease: 'power3.inOut',
-          },
-          'curtain-exit',
-        )
-      }, loader)
-    } catch (error) {
-      console.error('Intro loader animation failed; skipping the animation.', error)
-      complete()
-    }
-
     return () => {
-      window.clearTimeout(fallbackTimer)
-      context?.revert()
       document.body.style.overflow = previousOverflow
     }
-  }, [contentRef, onComplete, onExitStart])
+  }, [])
+
+  useEffect(() => {
+    if (reduceMotion) {
+      const timer = window.setTimeout(() => {
+        if (!exitStartedRef.current) {
+          exitStartedRef.current = true
+          onExitStart()
+        }
+        setPhase('exit')
+      }, 300)
+      return () => window.clearTimeout(timer)
+    }
+
+    if (phase !== 'greeting') return
+
+    if (activeGreeting >= greetings.length) {
+      setPhase('cover')
+      if (!exitStartedRef.current) {
+        exitStartedRef.current = true
+        onExitStart()
+      }
+      return
+    }
+
+    const timer = window.setTimeout(
+      () => setActiveGreeting((current) => current + 1),
+      280,
+    )
+    return () => window.clearTimeout(timer)
+  }, [activeGreeting, onExitStart, phase, reduceMotion])
+
+  useEffect(() => {
+    if (phase !== 'cover') return
+    const timer = window.setTimeout(() => setPhase('exit'), reduceMotion ? 120 : 760)
+    return () => window.clearTimeout(timer)
+  }, [phase, reduceMotion])
+
+  useEffect(() => {
+    const fallback = window.setTimeout(() => {
+      if (!completeRef.current) {
+        completeRef.current = true
+        onComplete()
+      }
+    }, reduceMotion ? 1000 : 7000)
+    return () => window.clearTimeout(fallback)
+  }, [onComplete, reduceMotion])
 
   return (
     <div ref={loaderRef} className="intro-loader">
-      <svg
-        className="intro-loader-curtain"
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
+      <motion.div
+        className="intro-loader-greetings"
         aria-hidden="true"
+        animate={
+          phase === 'greeting'
+            ? { opacity: 1 }
+            : { opacity: 0 }
+        }
+        transition={{ duration: reduceMotion ? 0.08 : 0.18 }}
       >
-        <path d={initialCurtainPath} />
-      </svg>
-
-      <div className="intro-loader-greetings" aria-hidden="true">
-        {greetings.map(({ text, lang }) => (
-          <div
+        {greetings.map(({ text, lang }, index) => (
+          <motion.div
             className="intro-loader-greeting"
             key={lang}
             lang={lang}
+            animate={
+              index === activeGreeting && phase === 'greeting'
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: index < activeGreeting ? -8 : 8 }
+            }
+            transition={{
+              duration: reduceMotion ? 0.08 : 0.18,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           >
             <span className="intro-loader-dot" />
             <span>{text}</span>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
+
+      {(phase === 'cover' || phase === 'exit') && (
+        <div className="intro-loader-curtain" aria-hidden="true">
+          {Array.from({ length: 4 }).map((_, index) => (
+            <motion.div
+              className="intro-loader-curtain-panel"
+              key={index}
+              initial={reduceMotion ? false : { y: '105%' }}
+              animate={
+                phase === 'cover'
+                  ? { y: '0%' }
+                  : { y: '-105%' }
+              }
+              transition={{
+                duration: reduceMotion ? 0.12 : phase === 'cover' ? 0.76 : 0.9,
+                delay: reduceMotion ? 0 : phase === 'cover' ? index * 0.08 : index * 0.09,
+                ease: [0.76, 0, 0.24, 1],
+              }}
+              onAnimationComplete={() => {
+                if (phase === 'exit' && index === 3 && !completeRef.current) {
+                  completeRef.current = true
+                  onComplete()
+                }
+              }}
+            />
+          ))}
+        </div>
+      )}
 
       <span className="visually-hidden" role="status" aria-live="polite">
-        <span lang={greetings[activeGreeting].lang}>
-          {greetings[activeGreeting].text}
+        <span lang={greetings[Math.min(activeGreeting, greetings.length - 1)].lang}>
+          {greetings[Math.min(activeGreeting, greetings.length - 1)].text}
         </span>
       </span>
     </div>

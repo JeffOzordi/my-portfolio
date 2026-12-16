@@ -159,13 +159,21 @@ p {
 .intro-loader-curtain {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   overflow: visible;
 }
 
-.intro-loader-curtain path {
-  fill: var(--paper);
+.intro-loader-curtain-panel {
+  height: 100%;
+  background: #170a0d;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  will-change: transform;
+}
+
+.intro-loader-curtain-panel:last-child {
+  border-right: 0;
 }
 
 .intro-loader-greetings {
@@ -189,9 +197,6 @@ p {
   letter-spacing: -0.035em;
   line-height: 1.2;
   white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px);
 }
 
 .intro-loader-dot {
@@ -1166,141 +1171,6 @@ p {
   gap: 0.3rem;
 }
 
-.experience-intro-shell {
-  padding-top: clamp(4rem, 8vw, 7rem);
-  padding-bottom: clamp(3rem, 7vw, 6rem);
-}
-
-.experience-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.75fr);
-  gap: clamp(2rem, 7vw, 7rem);
-  align-items: end;
-}
-
-.experience-intro h1,
-.experience-intro-shell h1 {
-  max-width: 11em;
-  margin: 0.45rem 0 0;
-  font-size: clamp(3.3rem, 8vw, 7.5rem);
-  line-height: 0.84;
-  letter-spacing: -0.065em;
-}
-
-.experience-intro-side {
-  display: grid;
-  justify-items: start;
-  gap: 1.25rem;
-  color: rgba(17, 17, 17, 0.68);
-}
-
-.experience-intro-side .cv-download-button {
-  margin-top: 0.25rem;
-}
-
-.experience-list-shell {
-  border-top: 1px solid var(--line);
-}
-
-.experience-entry {
-  display: grid;
-  grid-template-columns: 3.5rem minmax(9rem, 0.7fr) minmax(0, 1.3fr);
-  gap: clamp(1rem, 4vw, 3.5rem);
-  padding: clamp(2.5rem, 6vw, 5.5rem) 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.experience-index {
-  color: var(--wine);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-}
-
-.experience-meta {
-  display: grid;
-  align-content: start;
-  gap: 0.35rem;
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-
-.experience-content {
-  max-width: 48rem;
-}
-
-.experience-content h2 {
-  margin: 0;
-  font-size: clamp(2.25rem, 5vw, 4.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.05em;
-}
-
-.experience-role {
-  margin-top: 0.55rem;
-  color: var(--wine);
-  font-size: 0.9rem;
-  letter-spacing: 0.03em;
-}
-
-.experience-description {
-  max-width: 42rem;
-  margin-top: 1.25rem;
-  color: rgba(17, 17, 17, 0.72);
-}
-
-.experience-contributions {
-  display: grid;
-  gap: 0.75rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.experience-contributions li {
-  position: relative;
-  padding-left: 1rem;
-  color: rgba(17, 17, 17, 0.78);
-}
-
-.experience-contributions li::before {
-  content: '';
-  position: absolute;
-  top: 0.72em;
-  left: 0;
-  width: 0.32rem;
-  height: 1px;
-  background: var(--wine);
-}
-
-.experience-technologies {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.experience-technologies li {
-  padding: 0.38rem 0.58rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.68rem;
-  letter-spacing: 0.03em;
-}
-
-.experience-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  margin-top: 1.5rem;
-  color: var(--wine);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
 .mobile-menu-actions {
   display: flex;
   align-items: center;
@@ -2252,27 +2122,6 @@ p {
     max-height: calc(100dvh - max(2rem, env(safe-area-inset-top) + env(safe-area-inset-bottom)));
   }
 
-  .experience-intro {
-    grid-template-columns: 1fr;
-  }
-
-  .experience-entry {
-    grid-template-columns: 2.25rem minmax(0, 1fr);
-    gap: 0.75rem;
-  }
-
-  .experience-meta {
-    grid-column: 2;
-  }
-
-  .experience-content {
-    grid-column: 2;
-  }
-
-  .experience-index {
-    grid-row: 1 / span 2;
-  }
-
   .closing-panel {
     gap: 2rem;
     padding: clamp(1.25rem, 6vw, 2rem);
@@ -2449,14 +2298,6 @@ p {
 }
 
 @media (max-width: 960px) {
-  .experience-intro {
-    grid-template-columns: 1fr;
-  }
-
-  .experience-entry {
-    grid-template-columns: 2.5rem minmax(8rem, 0.55fr) minmax(0, 1.45fr);
-  }
-
   .case-study-content {
     grid-template-columns: minmax(11rem, 0.7fr) minmax(0, 1.3fr);
     gap: 2rem;

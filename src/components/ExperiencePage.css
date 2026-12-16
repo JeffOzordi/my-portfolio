@@ -1,0 +1,264 @@
+.experience-page {
+  overflow: clip;
+  min-width: 0;
+  background: var(--paper);
+}
+
+.experience-container,
+.experience-list {
+  width: min(100% - clamp(2rem, 7vw, 7.5rem), 76rem);
+  margin-inline: auto;
+}
+
+.experience-intro {
+  padding-block: clamp(5rem, 10vw, 8rem) clamp(3rem, 6vw, 4.5rem);
+}
+
+.experience-intro-copy {
+  max-width: 48rem;
+}
+
+.experience-intro-copy h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 5vw, 4.15rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+
+.experience-intro-copy > p {
+  max-width: 44rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.65vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.experience-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.7rem;
+  padding: 0.85rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.experience-resume:hover {
+  border-color: var(--wine);
+  background: var(--wine);
+  color: var(--ivory);
+}
+
+.experience-resume span {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.experience-list-section {
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.experience-list {
+  margin-top: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-entry {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.32fr) minmax(0, 0.68fr);
+  gap: clamp(2rem, 6vw, 5.75rem);
+  min-width: 0;
+  padding-block: clamp(2.5rem, 5.5vw, 4.25rem);
+  border-top: 1px solid var(--line);
+}
+
+.experience-entry:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.experience-meta {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-content: start;
+  gap: 0.8rem;
+  min-width: 0;
+  padding-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.experience-index {
+  color: var(--wine);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.experience-meta-details {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.experience-meta-details p,
+.experience-content p {
+  margin: 0;
+}
+
+.experience-meta-details p {
+  overflow-wrap: anywhere;
+}
+
+.experience-content {
+  min-width: 0;
+  max-width: 54rem;
+}
+
+.experience-content h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.experience-organization {
+  text-decoration: underline;
+  text-decoration-color: var(--wine);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.experience-content .experience-description {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.experience-contributions {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-contributions li {
+  position: relative;
+  min-width: 0;
+  padding-left: 1.45rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.experience-contributions li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--wine);
+  content: '—';
+}
+
+.experience-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-technologies li {
+  max-width: 100%;
+  padding: 0.38rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .experience-entry {
+    grid-template-columns: minmax(11rem, 0.34fr) minmax(0, 0.66fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .experience-container,
+  .experience-list {
+    width: calc(100% - 2rem);
+  }
+
+  .experience-intro {
+    padding-block: 4rem 2.75rem;
+  }
+
+  .experience-intro-copy h1 {
+    font-size: clamp(2.65rem, 12vw, 3.4rem);
+  }
+
+  .experience-intro-copy > p {
+    max-width: 34rem;
+    font-size: 1rem;
+  }
+
+  .experience-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+    padding-block: 2.25rem;
+  }
+
+  .experience-meta {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0.65rem;
+    font-size: 0.82rem;
+  }
+
+  .experience-meta-details {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.65rem;
+    row-gap: 0.1rem;
+  }
+
+  .experience-meta-details p + p::before {
+    margin-right: 0.65rem;
+    color: var(--wine);
+    content: '/';
+  }
+
+  .experience-content {
+    margin-left: 2.4rem;
+  }
+
+  .experience-content h2 {
+    font-size: clamp(1.35rem, 6vw, 1.7rem);
+  }
+
+  .experience-description,
+  .experience-contributions li {
+    font-size: 0.94rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-resume {
+    transition: none;
+  }
+}

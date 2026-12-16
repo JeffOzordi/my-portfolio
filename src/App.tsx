@@ -445,7 +445,6 @@ function App() {
       </div>
       {showIntro && (
         <IntroLoader
-          contentRef={appContentRef}
           onExitStart={handleIntroExitStart}
           onComplete={handleIntroComplete}
         />
