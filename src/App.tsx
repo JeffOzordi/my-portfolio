@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Navigation } from './components/Navigation'
 import { LinkArrow } from './components/LinkArrow'
 import { ProjectCard } from './components/ProjectCard'
@@ -57,9 +58,24 @@ function PlaceholderPage({ title }: { title: string }) {
   )
 }
 
-function HomePage({ introStarted }: { introStarted: boolean }) {
+function HomePage({
+  introStarted,
+  onHeroEntranceComplete,
+}: {
+  introStarted: boolean
+  onHeroEntranceComplete: () => void
+}) {
   const containerRef = useRef<HTMLDivElement | null>(null)
+  const reduceMotion = useReducedMotion()
+  const heroCompleteReportedRef = useRef(false)
   useScrollReveals(containerRef)
+
+  useEffect(() => {
+    if (reduceMotion && introStarted && !heroCompleteReportedRef.current) {
+      heroCompleteReportedRef.current = true
+      onHeroEntranceComplete()
+    }
+  }, [introStarted, onHeroEntranceComplete, reduceMotion])
 
   useEffect(() => {
     if (!introStarted) {
@@ -85,49 +101,6 @@ function HomePage({ introStarted }: { introStarted: boolean }) {
         }
 
         const compact = conditions?.compact ?? false
-
-        gsap
-          .timeline({ defaults: { ease: 'power3.out' } })
-          .fromTo(
-            '.hero-portrait',
-            { clipPath: 'inset(100% 0 0 0)' },
-            {
-              clipPath: 'inset(0% 0 0 0)',
-              duration: 1.15,
-              ease: 'power3.inOut',
-            },
-          )
-          .fromTo(
-            '.hero-marquee',
-            {
-              x: compact ? 18 : 32,
-              y: 12,
-              autoAlpha: 0,
-            },
-            {
-              x: 0,
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.9,
-              immediateRender: false,
-            },
-            '-=0.55',
-          )
-          .fromTo(
-            '.hero-topline, .hero-details > *',
-            {
-              y: 12,
-              autoAlpha: 0,
-            },
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.65,
-              stagger: 0.08,
-              immediateRender: false,
-            },
-            '-=0.45',
-          )
 
         gsap.to('.hero-marquee-track', {
           xPercent: -50,
@@ -168,36 +141,110 @@ function HomePage({ introStarted }: { introStarted: boolean }) {
     <main ref={containerRef} className="page-shell">
       <section className="hero-shell">
         <div className="hero-stage">
-          <div className="hero-portrait">
+          <motion.div
+            className="hero-portrait"
+            initial={reduceMotion ? false : 'hidden'}
+            animate={reduceMotion || introStarted ? 'visible' : 'hidden'}
+            onAnimationComplete={() => {
+              if (introStarted && !heroCompleteReportedRef.current) {
+                heroCompleteReportedRef.current = true
+                onHeroEntranceComplete()
+              }
+            }}
+            variants={{
+              hidden: { clipPath: 'inset(100% 0 0 0)', y: 18, opacity: 0 },
+              visible: {
+                clipPath: 'inset(0% 0 0 0)',
+                y: 0,
+                opacity: 1,
+                transition: { duration: 0.95, ease: [0.76, 0, 0.24, 1] },
+              },
+            }}
+          >
             <img
               src={portraitImage}
               alt="Ozordi Jefferson standing with arms crossed"
             />
-          </div>
+          </motion.div>
 
-          <div className="hero-topline">
+          <motion.div
+            className="hero-topline"
+            initial={reduceMotion ? false : 'hidden'}
+            animate={reduceMotion || introStarted ? 'visible' : 'hidden'}
+            variants={{
+              hidden: { y: 12, opacity: 0 },
+              visible: {
+                y: 0,
+                opacity: 1,
+                transition: { duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] },
+              },
+            }}
+          >
             <p>Software | Products | Community</p>
-          </div>
+          </motion.div>
 
-          <h1 className="hero-name" aria-label="Ozordi Jefferson">
-            <div className="hero-marquee">
+          <motion.h1
+            className="hero-name"
+            aria-label="Ozordi Jefferson"
+            initial={reduceMotion ? false : 'hidden'}
+            animate={reduceMotion || introStarted ? 'visible' : 'hidden'}
+            variants={{
+              hidden: { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
+              visible: {
+                clipPath: 'inset(0% 0 0 0)',
+                opacity: 1,
+                transition: { duration: 0.85, delay: 0.05, ease: [0.22, 1, 0.36, 1] },
+              },
+            }}
+          >
+            <motion.div
+              className="hero-marquee"
+              variants={{
+                hidden: { x: 32 },
+                visible: { x: 0, transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] } },
+              }}
+            >
               <div className="hero-marquee-track" aria-hidden="true">
                 <span>Ozordi Jefferson ~</span>
                 <span> Ozordi Jefferson ~</span>
               </div>
-            </div>
-          </h1>
+            </motion.div>
+          </motion.h1>
 
-          <div className="hero-details">
+          <motion.div
+            className="hero-details"
+            initial={reduceMotion ? false : 'hidden'}
+            animate={reduceMotion || introStarted ? 'visible' : 'hidden'}
+            variants={{
+              hidden: { y: 12, opacity: 0 },
+              visible: {
+                y: 0,
+                opacity: 1,
+                transition: { duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] },
+              },
+            }}
+          >
             <p className="hero-positioning">
               Where technology meets <br></br> product thinking.
             </p>
-          </div>
-          <div className="hero-details-2">
+          </motion.div>
+          <motion.div
+            className="hero-details-2"
+            initial={reduceMotion ? false : 'hidden'}
+            animate={reduceMotion || introStarted ? 'visible' : 'hidden'}
+            variants={{
+              hidden: { y: 12, opacity: 0 },
+              visible: {
+                y: 0,
+                opacity: 1,
+                transition: { duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] },
+              },
+            }}
+          >
             <a href="#projects" className="hero-work-link">
               Explore Work <span aria-hidden="true">↓</span>
             </a>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -403,13 +450,24 @@ function RouteScrollManager() {
 function App() {
   const [showIntro, setShowIntro] = useState(true)
   const [introStarted, setIntroStarted] = useState(false)
+  const [introCurtainComplete, setIntroCurtainComplete] = useState(false)
+  const [introHeroComplete, setIntroHeroComplete] = useState(false)
   const appContentRef = useRef<HTMLDivElement | null>(null)
   const handleIntroExitStart = useCallback(() => {
     setIntroStarted(true)
   }, [])
   const handleIntroComplete = useCallback(() => {
-    setShowIntro(false)
+    setIntroCurtainComplete(true)
   }, [])
+  const handleHeroEntranceComplete = useCallback(() => {
+    setIntroHeroComplete(true)
+  }, [])
+
+  useEffect(() => {
+    if (introCurtainComplete && introHeroComplete) {
+      setShowIntro(false)
+    }
+  }, [introCurtainComplete, introHeroComplete])
 
   return (
     <BrowserRouter>
@@ -424,7 +482,12 @@ function App() {
         <Routes>
           <Route
             path="/"
-            element={<HomePage introStarted={introStarted} />}
+            element={
+              <HomePage
+                introStarted={introStarted}
+                onHeroEntranceComplete={handleHeroEntranceComplete}
+              />
+            }
           />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:slug" element={<ProjectDetailPage />} />

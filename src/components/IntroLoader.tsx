@@ -53,25 +53,27 @@ export function IntroLoader({
 
     if (activeGreeting >= greetings.length) {
       setPhase('cover')
-      if (!exitStartedRef.current) {
-        exitStartedRef.current = true
-        onExitStart()
-      }
       return
     }
 
     const timer = window.setTimeout(
       () => setActiveGreeting((current) => current + 1),
-      280,
+      420,
     )
     return () => window.clearTimeout(timer)
   }, [activeGreeting, onExitStart, phase, reduceMotion])
 
   useEffect(() => {
     if (phase !== 'cover') return
-    const timer = window.setTimeout(() => setPhase('exit'), reduceMotion ? 120 : 760)
+    const timer = window.setTimeout(() => {
+      if (!exitStartedRef.current) {
+        exitStartedRef.current = true
+        onExitStart()
+      }
+      setPhase('exit')
+    }, reduceMotion ? 120 : 360)
     return () => window.clearTimeout(timer)
-  }, [phase, reduceMotion])
+  }, [phase, reduceMotion, onExitStart])
 
   useEffect(() => {
     const fallback = window.setTimeout(() => {
@@ -93,7 +95,7 @@ export function IntroLoader({
             ? { opacity: 1 }
             : { opacity: 0 }
         }
-        transition={{ duration: reduceMotion ? 0.08 : 0.18 }}
+        transition={{ duration: reduceMotion ? 0.08 : 0.27 }}
       >
         {greetings.map(({ text, lang }, index) => (
           <motion.div
@@ -106,7 +108,7 @@ export function IntroLoader({
                 : { opacity: 0, y: index < activeGreeting ? -8 : 8 }
             }
             transition={{
-              duration: reduceMotion ? 0.08 : 0.18,
+              duration: reduceMotion ? 0.08 : 0.27,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
@@ -116,33 +118,39 @@ export function IntroLoader({
         ))}
       </motion.div>
 
-      {(phase === 'cover' || phase === 'exit') && (
-        <div className="intro-loader-curtain" aria-hidden="true">
-          {Array.from({ length: 4 }).map((_, index) => (
-            <motion.div
-              className="intro-loader-curtain-panel"
-              key={index}
-              initial={reduceMotion ? false : { y: '105%' }}
-              animate={
-                phase === 'cover'
-                  ? { y: '0%' }
-                  : { y: '-105%' }
+      <div className="intro-loader-curtain" aria-hidden="true">
+        {Array.from({ length: 6 }).map((_, index) => (
+          <motion.div
+            className="intro-loader-curtain-panel"
+            key={index}
+            style={{
+              left: `${index * (100 / 6)}%`,
+            }}
+            initial={false}
+            animate={
+              phase === 'exit'
+                ? {
+                    x:
+                      index % 2 === 0
+                        ? 'calc(-100vw - 100%)'
+                        : 'calc(100vw + 100%)',
+                  }
+                : { x: '0%' }
+            }
+            transition={{
+              duration: reduceMotion ? 0.12 : 0.95,
+              delay: reduceMotion ? 0 : 0,
+              ease: [0.76, 0, 0.24, 1],
+            }}
+            onAnimationComplete={() => {
+              if (phase === 'exit' && index === 5 && !completeRef.current) {
+                completeRef.current = true
+                onComplete()
               }
-              transition={{
-                duration: reduceMotion ? 0.12 : phase === 'cover' ? 0.76 : 0.9,
-                delay: reduceMotion ? 0 : phase === 'cover' ? index * 0.08 : index * 0.09,
-                ease: [0.76, 0, 0.24, 1],
-              }}
-              onAnimationComplete={() => {
-                if (phase === 'exit' && index === 3 && !completeRef.current) {
-                  completeRef.current = true
-                  onComplete()
-                }
-              }}
-            />
-          ))}
-        </div>
-      )}
+            }}
+          />
+        ))}
+      </div>
 
       <span className="visually-hidden" role="status" aria-live="polite">
         <span lang={greetings[Math.min(activeGreeting, greetings.length - 1)].lang}>
