@@ -197,7 +197,6 @@ function HomePage({ introStarted }: { introStarted: boolean }) {
             <a href="#projects" className="hero-work-link">
               Explore Work <span aria-hidden="true">↓</span>
             </a>
-            {/* <CvDownload className="hero-cv-button" /> */}
           </div>
         </div>
       </section>

@@ -9,12 +9,12 @@ export function CvDownload({
 }: CvDownloadProps) {
   return (
     <a
-      href="/Jeff_Ozordi_Resume.pdf"
-      download="Ozordi-Jefferson-CV.pdf"
+      href="/Jeff_Ozordi_Resume..pdf"
+      download="Ozordi-Jefferson-Résumé.pdf"
       className={`cv-download-button ${className}`}
-      aria-label="Download Ozordi Jefferson's CV"
+      aria-label="Download Ozordi Jefferson's Résumé"
     >
-      <span className={labelClassName}>CV</span>
+      <span className={labelClassName}>Résumé</span>
       <svg
         viewBox="0 0 24 24"
         width="16"

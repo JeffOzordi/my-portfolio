@@ -6,6 +6,7 @@ type ExperienceEntry = {
   location: string
   role: string
   organization: string
+  link: string;
   description: string
   contributions: string[]
   technologies: string[]
@@ -13,32 +14,42 @@ type ExperienceEntry = {
 
 const experiences: ExperienceEntry[] = [
   {
-    period: 'Month YYYY – Present',
-    location: 'City, Country',
-    role: 'Role title',
-    organization: 'Organisation name',
+    period: 'February 2026 – Present',
+    location: 'Covenant University, Ota, Ogun State, Nigeria',
+    role: 'Technical Project Manager',
+    organization: 'Hebron Startup Lab (HSL)',
+    link: 'https://hebronstartuplab.vercel.app/',
     description:
-      'A short description of the organisation and the context for this role will appear here.',
+      'Hebron Startup Lab (HSL) is a university-based startup incubator focused on supporting founders and developing startup talent.',
     contributions: [
-      'A concise summary of an achievement or responsibility will appear here.',
-      'A second achievement or responsibility will appear here.',
-      'A further contribution will appear here.',
+      'Led the development of HSL Hub V1.0.0, a full-stack platform enabling members to create profiles, discover and join startups, collaborate with teams and manage tasks.',
+      'Contributed to frontend development using React, TypeScript and Tailwind CSS while supervising a five-developer team during a four-week sprint.',
+      'Managed development standups, coordinated team workflows and facilitated cross-functional integration to deliver a functional MVP.',
     ],
-    technologies: ['Technology', 'Framework', 'Tooling'],
+    technologies: ['Notion', 'Figma', 'Google Workspace', 'React', 'TypeScript', 'Tailwind CSS'],
   },
   {
-    period: 'Month YYYY – Month YYYY',
-    location: 'City, Country',
-    role: 'Role title',
-    organization: 'Organisation name',
+    period: 'August 2026 – Present',
+    location: 'Lagos, Nigeria',
+    role: 'Front-End Engineer',
+    organization: 'Echo',
+    link: 'https://www.echo-ng.com/',
     description:
-      'A short description of the organisation and the context for this role will appear here.',
+      'A social impact platform that helps leaders gather feedback from their communities and rewards positive action.',
     contributions: [
-      'A concise summary of an achievement or responsibility will appear here.',
-      'A second achievement or responsibility will appear here.',
-      'A further contribution will appear here.',
+      'Develop and maintain responsive user interfaces connecting a student body of 8,000+ directly with school management, in React, TypeScript, Tailwind CSS and Framer Motion.',
+      'Architect reusable React components and implement type-safe form validation with Zod to improve application maintainability and UI consistency.',
+      'Optimise client-side data fetching and API state management using TanStack Query, leveraging caching and synchronisation to improve application responsiveness.',
+      'Worked with product designers and backend engineers in agile cycles to turn requirements into shipped features.'
     ],
-    technologies: ['Technology', 'Framework', 'Tooling'],
+    technologies: [
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Framer Motion',
+      'Zod',
+      'TanStack Query',
+    ],
   },
 ]
 
@@ -91,7 +102,7 @@ export function ExperiencePage() {
               rel="noreferrer"
               variants={itemVariants}
             >
-              Full résumé
+              Full Résumé
               <span aria-hidden="true">↗</span>
             </motion.a>
           </motion.div>
@@ -129,7 +140,7 @@ export function ExperiencePage() {
                 <motion.h2 variants={itemVariants}>
                   {experience.role}
                   <span className="experience-organization">
-                    , {experience.organization}
+                   <a href={experience.link}>, {experience.organization}</a>
                   </span>
                 </motion.h2>
                 <motion.p
